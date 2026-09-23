@@ -4,8 +4,9 @@ All notable changes to the tool_vault plugin will be documented in this file.
 
 ## [Unreleased]
 ### Fixed
-- Security finding from the MDL Shield review:
+- Security findings from the MDL Shield review:
   - SSL certificates are now verified in requests to the Vault API and cloud storage.
+  - Plugin names, logs, error messages and table names are now escaped in the output.
 
 ## [3.9.19] - 2026-07-26
 ### Fixed
