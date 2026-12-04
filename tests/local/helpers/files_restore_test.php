@@ -34,8 +34,7 @@ use tool_vault\site_restore;
 
 defined('MOODLE_INTERNAL') || die();
 
-global $CFG;
-require_once($CFG->dirroot . '/' . $CFG->admin . '/tool/vault/tests/fixtures/site_backup_mock.php');
+require_once(__DIR__ . '/../../fixtures/site_backup_mock.php');
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_vault\local\helpers\files_restore::class)]
 /**
@@ -179,11 +178,10 @@ final class files_restore_test extends \advanced_testcase {
      * Prepare archive with db structure (from fixture)
      */
     protected function prepare_db_structure() {
-        global $CFG;
         return $this->create_archive(
             constants::FILENAME_DBSTRUCTURE . '.zip',
             [constants::FILE_STRUCTURE => file_get_contents(
-                $CFG->dirroot . '/' . $CFG->admin . '/tool/vault/tests/fixtures/dbstructure1.xml'
+                __DIR__ . '/../../fixtures/dbstructure1.xml'
             ),
             ]
         );

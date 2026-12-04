@@ -33,8 +33,7 @@ use tool_vault\local\models\restore_model;
 
 defined('MOODLE_INTERNAL') || die();
 
-global $CFG;
-require_once($CFG->dirroot . '/' . $CFG->admin . '/tool/vault/tests/fixtures/site_backup_mock.php');
+require_once(__DIR__ . '/fixtures/site_backup_mock.php');
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_vault\site_restore::class)]
 /**
