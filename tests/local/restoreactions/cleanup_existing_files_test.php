@@ -32,8 +32,7 @@ use tool_vault\site_restore;
 
 defined('MOODLE_INTERNAL') || die();
 
-global $CFG;
-require_once($CFG->dirroot . '/' . $CFG->admin . '/tool/vault/tests/fixtures/site_backup_mock.php');
+require_once(__DIR__ . '/../../fixtures/site_backup_mock.php');
 
 /**
  * The cleanup_existing_files test class.

@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace tool_vault\local\uiactions;
+
 use tool_vault\local\helpers\ui;
 use tool_vault\local\tools\tool_base;
 use tool_vault\output\error_with_backtrace;

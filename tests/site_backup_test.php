@@ -32,8 +32,7 @@ use tool_vault\local\xmldb\dbtable;
 
 defined('MOODLE_INTERNAL') || die();
 
-global $CFG;
-require_once($CFG->dirroot . '/' . $CFG->admin . '/tool/vault/tests/fixtures/site_backup_mock.php');
+require_once(__DIR__ . '/fixtures/site_backup_mock.php');
 
 /**
  * The site_backup_test test class.

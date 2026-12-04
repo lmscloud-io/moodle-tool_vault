@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace tool_vault\local\checks;
+
 use tool_vault\api;
 use tool_vault\constants;
 use tool_vault\local\helpers\ui;
