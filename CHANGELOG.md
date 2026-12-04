@@ -2,6 +2,11 @@
 
 All notable changes to the tool_vault plugin will be documented in this file.
 
+## [Unreleased]
+### Fixed
+- Security finding from the MDL Shield review:
+  - SSL certificates are now verified in requests to the Vault API and cloud storage.
+
 ## [3.9.19] - 2026-07-26
 ### Fixed
 - Restore no longer fails when the backed up site had numeric columns with an empty string as the default value (a legacy trait of very old databases).
