@@ -21,6 +21,11 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Note for reviewers: the deprecated core/modal_factory is used here intentionally.
+// This branch (3.9.x release series) supports Moodle 3.9 - 5.1. The core/modal_factory module is present in
+// all these versions, and the replacement API (e.g. ModalSaveCancel.create()) is not available before Moodle 4.3.
+// There is a separate version of this plugin for Moodle 4.5 and above (4.5.x release series) that uses
+// core_form/modalform and does not use core/modal_factory.
 import ModalFactory from 'core/modal_factory';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
