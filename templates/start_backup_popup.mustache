@@ -30,7 +30,7 @@
 <p><label for="bucket_startbackup">{{#str}} startbackup_bucket, tool_vault {{/str}}:</label><br>
     <select name="bucket" id="bucket_startbackup">
         {{#buckets}}
-            <option value="{{id}}" {{#isdefault}}selected{{/isdefault}}>{{{label}}}</option>
+            <option value="{{id}}" {{#isdefault}}selected{{/isdefault}}>{{label}}</option>
         {{/buckets}}
     </select>
 </p>

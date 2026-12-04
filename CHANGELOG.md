@@ -6,7 +6,7 @@ All notable changes to the tool_vault plugin will be documented in this file.
 ### Fixed
 - Security findings from the MDL Shield review:
   - SSL certificates are now verified in requests to the Vault API and cloud storage.
-  - Plugin names, Moodle versions and backup keys, logs, error messages and table names
+  - Plugin names, Moodle versions and backup keys, storage names, logs, error messages and table names
     are now escaped in the output, including the restore pre-check results.
   - Stricter check that the passphrase-derived encryption key is only sent to AWS S3.
   - The pre-check no longer saves values of config.php settings that are not included in the backup.
