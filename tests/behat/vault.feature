@@ -22,6 +22,7 @@ Feature: Using tool vault
     And I follow "See full report"
     And I should see "Config overrides"
 
+  @external
   Scenario: Entering API key for Vault
     When I log in as "admin"
     And I navigate to "Server > Vault - Site backup and migration" in site administration

@@ -1,4 +1,4 @@
-@tool @tool_vault @javascript
+@tool @tool_vault @javascript @external
 Feature: Performing full site backup and restore with a free account in Vault
   In order to be able to backup and restore a site
   As an administrator
