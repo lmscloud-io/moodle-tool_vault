@@ -74,9 +74,12 @@ class dryrun implements \templatable {
         foreach ($this->dryrun->get_prechecks() as $check) {
             $prechecks[] = (new check_display($check))->export_for_template($output);
         }
+        $wwwroot = (string)($model->get_metadata()['wwwroot'] ?? '');
         $rv = [
             'backupkey' => $model->backupkey,
             'backupurl' => restore_remotedetails::url(['backupkey' => $model->backupkey])->out(false),
+            'backupwwwroot' => $wwwroot,
+            'backupwwwrootislink' => (bool)preg_match('|^https?://|i', $wwwroot),
             'subtitle' => $this->get_subtitle(),
             'inprogress' => $inprogress,
             'prechecks' => $prechecks,

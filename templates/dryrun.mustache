@@ -22,6 +22,8 @@
         "subtitle": "subtitle",
         "backupurl": "/",
         "backupkey": "abcdef",
+        "backupwwwroot": "https://mysite.example.com",
+        "backupwwwrootislink": true,
         "showactions": "1"
     }
 }}
@@ -31,6 +33,14 @@
 <p>
     {{#str}} backuptitle, tool_vault, <a href="{{backupurl}}">{{backupkey}}</a> {{/str}}
 </p>
+{{#backupwwwroot}}
+<p>{{#str}} backupwwwroot, tool_vault {{/str}}:
+    {{#backupwwwrootislink}}
+        <a href="{{backupwwwroot}}" target="_blank" rel="noopener noreferrer">{{backupwwwroot}}</a>
+    {{/backupwwwrootislink}}
+    {{^backupwwwrootislink}}{{backupwwwroot}}{{/backupwwwrootislink}}
+</p>
+{{/backupwwwroot}}
 
 
 {{#inprogress}}

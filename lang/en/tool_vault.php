@@ -61,6 +61,7 @@ $string['backupkey'] = 'Backup key';
 $string['backupprocesslog'] = 'Backup process log';
 $string['backupscheduled'] = 'Backup (scheduled)';
 $string['backuptitle'] = 'Backup {$a}';
+$string['backupwwwroot'] = 'Backup made on';
 $string['checkagain'] = 'Check again';
 $string['cliprocess'] = 'CLI process';
 $string['collapselogs'] = 'Collapse logs';
