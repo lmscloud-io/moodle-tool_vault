@@ -11,6 +11,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
 - On Moodle 4.5 and above the plugin page shows a warning that the newer release of the plugin is recommended
   for this Moodle version.
 ### Fixed
+- The backup CLI script stops with the list of the available storage when the `--storage` value is not
+  one of them, instead of making the backup in the default storage.
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.
 - Security findings from the MDL Shield review:
