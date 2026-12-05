@@ -150,6 +150,40 @@ class start_backup_popup {
     }
 
     /**
+     * Is the storage with this id available for this API key
+     *
+     * @param string $bucketid
+     * @return bool
+     */
+    public function is_bucket_available(string $bucketid): bool {
+        foreach ($this->get_buckets() as $bucket) {
+            if ((string)($bucket['id'] ?? '') === $bucketid) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * List of the available storage, as a table for CLI
+     *
+     * @param cli_helper $clihelper
+     * @return string
+     */
+    public function format_buckets_for_cli(cli_helper $clihelper): string {
+        $buckets = $this->get_buckets();
+        $cntwithenc = count(array_filter($buckets, fn($bucket) => !empty($bucket['encryption'])));
+        $hasdifferentenc = count($buckets) != $cntwithenc && $cntwithenc;
+        $tabledata = [];
+        foreach ($buckets as $bucket) {
+            $tabledata['- ' . $bucket['id'] . (!empty($bucket['isdefault']) ? ' (default)' : '')] =
+                $bucket['label'] . ($hasdifferentenc ?
+                (!empty($bucket['encryption']) ? "\nPassphrase supported" : "\nPassphrase not supported") : '');
+        }
+        return 'Available backup storage (--storage option):' . PHP_EOL . $clihelper->print_table($tabledata);
+    }
+
+    /**
      * Display all backup precheck results for the CLI
      *
      * @param cli_helper $clihelper
@@ -175,14 +209,7 @@ class start_backup_popup {
         $hasdifferentenc = count($buckets) != $cntwithenc && $cntwithenc;
 
         if (count($buckets) > 1 || (count($buckets) == 1 && ($buckets[0]['type'] ?? '') == 'ext')) {
-            $clihelper->cli_writeln('Available backup storage (--storage option):');
-            $tabledata = [];
-            foreach ($buckets as $bucket) {
-                $tabledata['- ' . $bucket['id'] . (!empty($bucket['isdefault']) ? ' (default)' : '')] =
-                    $bucket['label'] . ($hasdifferentenc ?
-                    (!empty($bucket['encryption']) ? "\nPassphrase supported" : "\nPassphrase not supported") : '');
-            }
-            echo $clihelper->print_table($tabledata);
+            echo $this->format_buckets_for_cli($clihelper);
         }
         if (!$hasdifferentenc && count($buckets)) {
             if ($cntwithenc) {

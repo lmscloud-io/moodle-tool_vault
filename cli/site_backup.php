@@ -25,6 +25,7 @@
 define('CLI_SCRIPT', true);
 define('TOOL_VAULT_CLI_SCRIPT', true);
 
+use tool_vault\api;
 use tool_vault\local\cli_helper;
 use tool_vault\output\start_backup_popup;
 use tool_vault\local\models\operation_model;
@@ -52,6 +53,9 @@ operation_model::fail_all_stuck_operations();
 // Validate all arguments.
 $clihelper->validate_cli_options();
 $precheckonly = $clihelper->get_cli_option('dryrun');
+if (!$precheckonly && strlen((string)$clihelper->get_cli_option('storage')) && api::is_registered()) {
+    $clihelper->validate_storage(new start_backup_popup(api::precheck_backup_allowed()));
+}
 
 if ($precheckonly) {
     /** @var \tool_vault\site_backup_dryrun $operation */

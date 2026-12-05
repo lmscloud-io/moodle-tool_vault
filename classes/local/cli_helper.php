@@ -26,6 +26,7 @@ namespace tool_vault\local;
 
 use tool_vault\api;
 use tool_vault\constants;
+use tool_vault\output\start_backup_popup;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -181,7 +182,7 @@ class cli_helper {
                     'hasvalue' => 'TAGS',
                 ],
                 'storage' => [
-                    'description' => 'Storage for the backup (if supported in your subscription)',
+                    'description' => 'Storage for the backup (run with --dryrun to see the available storage)',
                     'hasvalue' => 'NAME',
                 ],
             ];
@@ -330,6 +331,21 @@ class cli_helper {
      */
     public function print_table(array $data) {
         return $this->convert_to_table(array_keys($data), array_values($data));
+    }
+
+    /**
+     * Check that the storage in the --storage option is available, exit with the list of the available storage if not
+     *
+     * Without this check the backup would silently be made in the default storage.
+     *
+     * @param start_backup_popup $popup results of the backup pre-check call to the API
+     * @return void
+     */
+    public function validate_storage(start_backup_popup $popup): void {
+        $storage = (string)$this->get_cli_option('storage');
+        if ($storage !== '' && !$popup->is_bucket_available($storage)) {
+            $this->cli_error("Storage '{$storage}' is not available." . PHP_EOL . $popup->format_buckets_for_cli($this));
+        }
     }
 
     /**

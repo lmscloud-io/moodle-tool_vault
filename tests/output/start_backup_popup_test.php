@@ -53,4 +53,15 @@ final class start_backup_popup_test extends \advanced_testcase {
         $popup = new start_backup_popup(['existingtags' => 'prod']);
         $this->assertSame([], $popup->get_existing_tags());
     }
+
+    /**
+     * Check if a storage is available
+     */
+    public function test_is_bucket_available(): void {
+        $popup = new start_backup_popup(['buckets' => [['id' => 'abc123', 'label' => 'Europe']]]);
+        $this->assertTrue($popup->is_bucket_available('abc123'));
+        $this->assertFalse($popup->is_bucket_available('adfsasdf'));
+        $this->assertFalse($popup->is_bucket_available(''));
+        $this->assertFalse((new start_backup_popup([]))->is_bucket_available('abc123'));
+    }
 }

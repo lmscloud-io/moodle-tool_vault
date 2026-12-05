@@ -17,6 +17,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
 ### Fixed
 - Badges in the restore pre-check results no longer use styles that are deprecated in Moodle 5.0 and later.
 - The details of a past backup or restore pre-check can be viewed when no API key is set.
+- The backup CLI script stops with the list of the available storage when the `--storage` value is not
+  one of them, instead of making the backup in the default storage.
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.
 

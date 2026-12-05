@@ -104,6 +104,37 @@ final class cli_helper_test extends \advanced_testcase {
     }
 
     /**
+     * The storage in the --storage option must be one of the storage available for this API key
+     */
+    public function test_validate_storage(): void {
+        $this->resetAfterTest();
+        $popup = new \tool_vault\output\start_backup_popup(['buckets' => [
+            ['id' => 'abc123', 'label' => 'Europe', 'isdefault' => true],
+            ['id' => 'def456', 'label' => 'America'],
+        ]]);
+
+        // An available storage and no storage at all are accepted.
+        $this->construct_helper(cli_helper::SCRIPT_BACKUP, ['--storage=def456'])->validate_storage($popup);
+        $this->construct_helper(cli_helper::SCRIPT_BACKUP, [])->validate_storage($popup);
+
+        $clihelper = $this->construct_helper(cli_helper::SCRIPT_BACKUP, ['--storage=adfsasdf']);
+        ob_start();
+        try {
+            $clihelper->validate_storage($popup);
+            $this->fail('Exception expected');
+        } catch (\moodle_exception $e) {
+            $this->assertStringContainsString('CLI script finished with error code 1', $e->getMessage());
+        } finally {
+            $output = ob_get_clean();
+        }
+        $this->assertStringContainsString("Storage 'adfsasdf' is not available.", $output);
+        $this->assertStringContainsString('Available backup storage (--storage option):', $output);
+        $this->assertStringContainsString('- abc123 (default)', $output);
+        $this->assertStringContainsString('- def456', $output);
+        $this->assertStringContainsString('America', $output);
+    }
+
+    /**
      * Test cli_helper for list
      */
     public function test_cli_helper_for_list(): void {
