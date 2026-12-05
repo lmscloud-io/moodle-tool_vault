@@ -9,6 +9,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
 - The account owner can now be emailed when a backup or restore finishes,
   with an option to turn it off when starting the backup or restore.
 ### Fixed
+- Links that return to the current page, such as "Purge all caches", no longer lead to an error
+  on the backup, restore and pre-check details pages.
 - Security findings from the MDL Shield review:
   - SSL certificates are now verified in requests to the Vault API and cloud storage.
   - Plugin names, Moodle versions and backup keys, storage names, logs, error messages and table names

@@ -30,6 +30,9 @@ use tool_vault\local\helpers\ui;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base {
+    /** @var array parameters that the page needs to display, name => PARAM_* type (used in page_url()) */
+    protected const PAGE_PARAMS = [];
+
     /**
      * Get handler for the action
      *
@@ -125,6 +128,22 @@ abstract class base {
             $params = ['section' => $subparts[0]] + $params;
         }
         return ui::baseurl($params);
+    }
+
+    /**
+     * URL of the current page, with the parameters that the page needs to display (see PAGE_PARAMS)
+     *
+     * @return moodle_url
+     */
+    public function page_url(): moodle_url {
+        $params = [];
+        foreach (static::PAGE_PARAMS as $name => $type) {
+            $value = optional_param($name, null, $type);
+            if ($value !== null && $value !== '') {
+                $params[$name] = $value;
+            }
+        }
+        return static::url($params);
     }
 
     /**

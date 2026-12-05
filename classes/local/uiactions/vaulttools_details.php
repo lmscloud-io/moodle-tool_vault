@@ -28,6 +28,9 @@ use tool_vault\output\error_with_backtrace;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class vaulttools_details extends base {
+    /** @var array parameters that the page needs to display */
+    protected const PAGE_PARAMS = ['id' => PARAM_INT];
+
     /**
      * Display name of the section (for the breadcrumb)
      *
