@@ -25,18 +25,7 @@
         },
         "remotebackupsupdateurl": "#",
         "remotebackupstime": "4/12/26, 10:00",
-        "hastags": true,
-        "remotebackups": [
-            {
-                "description": "Backup of my site",
-                "backupkey": "abcdef",
-                "backupdetailsurl": "#",
-                "tags": "prod, weekly",
-                "timestarted": "4/12/26, 09:00",
-                "totalsizestr": "10 MB",
-                "encryptedstr": "No"
-            }
-        ]
+        "remotebackupstable": "<table class=\"generaltable\"><tr><td>Backup</td></tr></table>"
     }
 
 }}
@@ -64,43 +53,7 @@
         {{> tool_vault/error_with_backtrace }}
     {{/errormessage}}
 
-    <table class="generaltable">
-        <thead>
-            <tr>
-                <th>{{#str}} backup, tool_vault {{/str}}</th>
-                {{#hastags}}<th>{{#str}} tags, tool_vault {{/str}}</th>{{/hastags}}
-                <th>{{#str}} date, moodle {{/str}}</th>
-                <th>{{#str}} size, moodle {{/str}}</th>
-                <th>{{#str}} withpassphrase, tool_vault {{/str}}</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-    {{#remotebackups}}
-        <tr>
-            <td>
-                {{{description}}}<br>
-                <b>{{#str}} backupkey, tool_vault {{/str}}:</b> <a href="{{backupdetailsurl}}">{{backupkey}}</a>
-            </td>
-            {{#hastags}}<td>{{tags}}</td>{{/hastags}}
-            <td>{{timestarted}}</td>
-            <td>{{totalsizestr}}</td>
-            <td>{{encryptedstr}}</td>
-            <td>
-                <div class="singlebutton">
-                    <a href="{{backupdetailsurl}}" class="btn btn-secondary">{{#str}} viewdetails, tool_vault {{/str}}</a>
-                </div>
-                {{#showactions}}
-                    {{> tool_vault/remote_backup_buttons}}
-                {{/showactions}}
-            </td>
-        </tr>
-    {{/remotebackups}}
-    {{^remotebackups}}
-        <tr><td colspan="5"><em>{{#str}} nobackupsavailable, tool_vault {{/str}}</em></td></tr>
-    {{/remotebackups}}
-        </tbody>
-    </table>
+    {{{remotebackupstable}}}
 {{/remotebackupsupdateurl}}
 
 

@@ -43,3 +43,15 @@
     position: relative;
     top: -1.2em;
 } */
+.tool_vault-remotebackups .tool_vault-backupname {
+    font-weight: bold;
+}
+
+.tool_vault-remotebackups .tool_vault-tag {
+    background-color: #ede9fe;
+    color: #5b21b6;
+    font-size: 0.875rem;
+    font-weight: normal;
+    border-radius: 1rem;
+    padding: 0.35em 0.65em;
+}

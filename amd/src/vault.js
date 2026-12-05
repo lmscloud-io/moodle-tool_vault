@@ -109,6 +109,25 @@ export const initStartRestore = (backupkey) => {
     });
 };
 
+/**
+ * Pre-check and restore actions in the menus of the remote backups table
+ *
+ * @param {String} tableSelector
+ */
+export const initRemoteBackupsTable = (tableSelector) => {
+    document.querySelector(tableSelector)?.addEventListener('click', (event) => {
+        const dryrunLink = event.target.closest(SELECTORS.START_DRYRUN);
+        const restoreLink = event.target.closest(SELECTORS.START_RESTORE);
+        if (dryrunLink) {
+            event.preventDefault();
+            processRestoreButtonClick(dryrunLink, getString('startdryrun', 'tool_vault'), true);
+        } else if (restoreLink) {
+            event.preventDefault();
+            processRestoreButtonClick(restoreLink, getString('startrestore', 'tool_vault'), false);
+        }
+    });
+};
+
 export const initResumeRestore = (restoreid) => {
     const restoreForm = document.querySelector(SELECTORS.RESUME_RESTORE + `[data-restoreid="${restoreid}"]`);
     restoreForm?.addEventListener('click', event => {

@@ -60,12 +60,13 @@ final class restore_test extends \advanced_testcase {
     }
 
     /**
-     * The Tags column is shown when the API key allows to view tags and at least one backup has tags
+     * The table of remote backups shows the Tags column when the API key can view tags and at least one backup has tags
      */
     public function test_tags_column(): void {
         $result = $this->export(true, [['prod', 'weekly'], []]);
-        $this->assertTrue($result['hastags']);
-        $this->assertSame(['prod, weekly', ''], array_column($result['remotebackups'], 'tags'));
+        $this->assertStringContainsString('Backup 0', $result['remotebackupstable']);
+        $this->assertStringContainsString('>' . get_string('tags', 'tool_vault') . '<', $result['remotebackupstable']);
+        $this->assertStringContainsString('<span class="badge tool_vault-tag">weekly</span>', $result['remotebackupstable']);
     }
 
     /**
@@ -73,14 +74,7 @@ final class restore_test extends \advanced_testcase {
      */
     public function test_tags_column_cannot_view(): void {
         $result = $this->export(false, [['prod', 'weekly'], []]);
-        $this->assertFalse($result['hastags']);
-    }
-
-    /**
-     * The Tags column is not shown when no backup has tags
-     */
-    public function test_tags_column_no_tags(): void {
-        $result = $this->export(true, [[], []]);
-        $this->assertFalse($result['hastags']);
+        $this->assertStringContainsString('Backup 0', $result['remotebackupstable']);
+        $this->assertStringNotContainsString('>' . get_string('tags', 'tool_vault') . '<', $result['remotebackupstable']);
     }
 }

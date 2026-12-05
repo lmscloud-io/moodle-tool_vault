@@ -9,6 +9,9 @@ All notable changes to the tool_vault plugin will be documented in this file.
 - The account owner can now be emailed when a backup or restore finishes,
   with an option to turn it off when starting the backup or restore.
 - The restore pre-check page shows the URL of the site where the backup was made.
+### Changed
+- The list of remote backups on the restore page can be sorted and is split into pages,
+  and the actions for each backup are in a menu.
 ### Fixed
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.

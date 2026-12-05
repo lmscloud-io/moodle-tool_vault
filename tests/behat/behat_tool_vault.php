@@ -144,19 +144,14 @@ class behat_tool_vault extends behat_base {
     }
 
     /**
-     * Locate a table row for the last backup we made
+     * Choose an item in the actions menu of the last backup we made, in the list of remote backups
      *
-     * @When /^I click on "(?P<element_string>(?:[^"]|\\")*)" "(?P<selector_string>[^"]*)" in the row of my vault backup$/
-     * @param string $element Element we look for
-     * @param string $selectortype The type of what we look for
+     * @When /^I choose "(?P<item_string>(?:[^"]|\\")*)" in the actions menu of my vault backup$/
+     * @param string $item
      */
-    public function i_click_on_in_the_row_of_my_vault_backup($element, $selectortype) {
+    public function i_choose_in_the_actions_menu_of_my_vault_backup($item) {
         $backupname = get_config('tool_vault', 'behat_backup_name');
-        $this->execute('behat_general::i_click_on_in_the', [
-            $element,
-            $selectortype,
-            $backupname,
-            "table_row",
-        ]);
+        $this->execute('behat_action_menu::i_open_the_action_menu_in', [$backupname, 'table_row']);
+        $this->execute('behat_action_menu::i_choose_in_the_open_action_menu', [$item]);
     }
 }

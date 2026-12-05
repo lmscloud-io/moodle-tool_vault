@@ -30,7 +30,7 @@ Feature: Performing full site backup and restore with a pro account in Vault
     And I navigate to "Server > Vault - Site backup and migration" in site administration
     And I click on "Site restore" "link" in the "region-main" "region"
     And I click on "Refresh" "link" in the "region-main" "region"
-    And I click on "Restore this backup" "button" in the row of my vault backup
+    And I choose "Restore this backup" in the actions menu of my vault backup
     And I click on "Restore this backup" "button" in the "Restore this backup" "dialogue"
     And I should see "[info] Restore scheduled"
     And I wait "2" seconds
@@ -95,7 +95,7 @@ Feature: Performing full site backup and restore with a pro account in Vault
     And I navigate to "Server > Vault - Site backup and migration" in site administration
     And I click on "Site restore" "link" in the "region-main" "region"
     And I click on "Refresh" "link" in the "region-main" "region"
-    And I click on "Run pre-check" "button" in the row of my vault backup
+    And I choose "Run pre-check" in the actions menu of my vault backup
     And I set the following fields in the "Run pre-check" "dialogue" to these values:
       | Passphrase | hello  |
     And I click on "Run pre-check" "button" in the "Run pre-check" "dialogue"

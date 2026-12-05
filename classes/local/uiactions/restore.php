@@ -65,14 +65,7 @@ class restore extends base {
             try {
                 $backups = api::get_remote_backups();
                 $backupstime = api::get_remote_backups_time();
-                $result['remotebackups'] = [];
-                $result['hastags'] = false;
-                foreach ($backups as $backup) {
-                    $result['remotebackups'][] =
-                        (new \tool_vault\output\backup_details(null, $backup, false))->export_for_template($output);
-                    $result['hastags'] = $result['hastags'] || !empty($backup->get_tags());
-                }
-                $result['hastags'] = $result['hastags'] && api::get_can_view_tags();
+                $result['remotebackupstable'] = (new \tool_vault\output\remote_backups_table($backups))->get_html();
                 $result['remotebackupstime'] = userdate($backupstime, get_string('strftimedatetimeshort', 'langconfig'));
             } catch (api_exception $e) {
                 $result['errormessage'] = error_with_backtrace::create_from_exception($e)->export_for_template($output);
