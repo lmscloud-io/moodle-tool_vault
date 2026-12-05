@@ -79,7 +79,7 @@ class site_backup_dryrun extends site_backup {
             throw new \moodle_exception('error_apikeynotvalid', 'tool_vault');
         }
         $this->model->set_pid_for_logging($pid);
-        $x = api::precheck_backup_allowed();
+        $x = api::precheck_backup_allowed(true);
         $this->model
             ->set_status(constants::STATUS_INPROGRESS)
             ->set_details(['precheckresults' => $x])

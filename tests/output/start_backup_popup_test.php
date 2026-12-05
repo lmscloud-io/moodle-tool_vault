@@ -16,6 +16,8 @@
 
 namespace tool_vault\output;
 
+use tool_vault\local\cli_helper;
+
 /**
  * Tests for the start backup popup
  *
@@ -92,5 +94,32 @@ final class start_backup_popup_test extends \advanced_testcase {
         $this->assertFalse($popup->is_bucket_available('adfsasdf'));
         $this->assertFalse($popup->is_bucket_available(''));
         $this->assertFalse((new start_backup_popup([]))->is_bucket_available('abc123'));
+    }
+
+    /**
+     * The reason why a backup can not be started is shown at the end of the CLI pre-check
+     */
+    public function test_backup_not_allowed(): void {
+        $this->assertNull((new start_backup_popup([]))->get_backup_not_allowed());
+        $this->assertNull((new start_backup_popup(['backupnotallowed' => null]))->get_backup_not_allowed());
+
+        $popup = new start_backup_popup([
+            'limit' => 1024 * 1024 * 1024,
+            'backupnotallowed' => 'You have reached the limit of 3 backups per day',
+        ]);
+        $this->assertSame('You have reached the limit of 3 backups per day', $popup->get_backup_not_allowed());
+
+        $oldargv = $_SERVER['argv'] ?? null;
+        $_SERVER['argv'] = [''];
+        $clihelper = new cli_helper(cli_helper::SCRIPT_BACKUP, 'site_backup.php');
+        $_SERVER['argv'] = $oldargv;
+        ob_start();
+        $popup->display_in_cli($clihelper);
+        $output = ob_get_clean();
+        $this->assertStringContainsString('You can upload backups up to ', $output);
+        $this->assertStringEndsWith(
+            'Warning: backups are not possible at the moment. You have reached the limit of 3 backups per day' . PHP_EOL,
+            $output
+        );
     }
 }

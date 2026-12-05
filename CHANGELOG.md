@@ -10,6 +10,9 @@ All notable changes to the tool_vault plugin will be documented in this file.
   with an option to turn it off when starting the backup or restore.
 - On Moodle 4.5 and above the plugin page shows a warning that the newer release of the plugin is recommended
   for this Moodle version.
+### Changed
+- The backup pre-check in the CLI (`--dryrun`) runs and shows the backup options even when no more backups
+  are allowed today, and ends with a warning instead of failing.
 ### Fixed
 - The backup CLI script stops with the list of the available storage when the `--storage` value is not
   one of them, instead of making the backup in the default storage.
