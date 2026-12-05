@@ -25,6 +25,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
   daily backup limit no longer leaves a failed backup in the history.
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.
+- The privacy provider declares the names and email addresses of the administrators stored with
+  the backups and restores, and can export and delete them.
 
 ## [4.5.3] - 2026-09-29
 ### Added
