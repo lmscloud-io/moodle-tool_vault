@@ -84,8 +84,9 @@ class backup_details implements \templatable {
         $timestarted = $this->remotebackup->timecreated ?? $this->backup->timecreated ?? 0;
         $timefinished = $this->remotebackup ? $this->remotebackup->get_finished_time() : $this->backup->get_finished_time();
         $description = $this->remotebackup ? $this->remotebackup->get_description() : $this->backup->get_description();
+        $localtotalsize = $this->remotebackup ? null : ($this->backup->get_details()['totalsize'] ?? null);
         $totalsizestr = $this->remotebackup ? display_size($this->remotebackup->get_total_size()) :
-            ($this->backup->get_details()['totalsize'] ?? '');
+            ($localtotalsize === null ? '' : display_size((int)$localtotalsize));
         $rv = [
             'backupkey' => $backupkey,
             'statusstr' => ui::format_status($status),
