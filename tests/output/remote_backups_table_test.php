@@ -45,7 +45,7 @@ final class remote_backups_table_test extends \advanced_testcase {
             'status' => constants::STATUS_FINISHED,
             'timecreated' => 1700000000 + $i * 1000,
             'timemodified' => 1700000000 + $i * 1000,
-            'info' => $info + ['description' => sprintf('Backup %03d', $i), 'totalsize' => 1000 * (10 - $i), 'tags' => []],
+            'info' => $info + ['description' => sprintf('Backup %03d', $i), 'totalsize' => 1000 * (100 - $i), 'tags' => []],
         ]);
     }
 
