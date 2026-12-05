@@ -21,12 +21,14 @@
     {
         "hasproblems": "1",
         "hasextra": "1",
-        "hastobeupgraded": "1"
+        "hastobeupgraded": "1",
+        "badgeclass": {"danger": "badge rounded-pill text-bg-danger", "warning": "badge rounded-pill text-bg-warning",
+            "info": "badge rounded-pill text-bg-info"}
     }
 }}
 {{#hasproblems}}
 <p>
-    <span class="badge badge-danger">{{#str}} error, moodle {{/str}}</span>
+    <span class="{{badgeclass.danger}}">{{#str}} error, moodle {{/str}}</span>
     {{#str}} addonplugins_withlowerversion_desc, tool_vault {{/str}}
 </p>
 {{#problemplugins}}
@@ -37,7 +39,7 @@
 {{#hasmissing}}
 {{#allowrestorewithmissing}}
 <p>
-    <span class="badge {{#restoreremovemissing}}badge-info{{/restoreremovemissing}}{{^restoreremovemissing}}badge-warning{{/restoreremovemissing}}"
+    <span class="{{#restoreremovemissing}}{{badgeclass.info}}{{/restoreremovemissing}}{{^restoreremovemissing}}{{badgeclass.warning}}{{/restoreremovemissing}}"
         >{{#str}} addonplugins_missing, tool_vault {{/str}}</span>
     {{#str}} addonplugins_missing_desc, tool_vault {{/str}}
 </p>
@@ -50,7 +52,7 @@
 {{/allowrestorewithmissing}}
 {{^allowrestorewithmissing}}
 <p>
-    <span class="badge badge-danger"
+    <span class="{{badgeclass.danger}}"
         >{{#str}} addonplugins_missing, tool_vault {{/str}}</span>
     {{#str}} addonplugins_fail_missing, tool_vault {{/str}}
 </p>
@@ -63,7 +65,7 @@
 
 {{#hasextra}}
     <p>
-        <span class="badge badge-warning">{{#str}} addonplugins_extraplugins, tool_vault {{/str}}</span>
+        <span class="{{badgeclass.warning}}">{{#str}} addonplugins_extraplugins, tool_vault {{/str}}</span>
         {{#str}} addonplugins_extraplugins_desc, tool_vault {{/str}}
     </p>
     {{#upgradeafterrestore}}
@@ -79,7 +81,7 @@
 
 {{#hastobeupgraded}}
     <p>
-        <span class="badge badge-warning">{{#str}} addonplugins_willrequireupgrade, tool_vault {{/str}}</span>
+        <span class="{{badgeclass.warning}}">{{#str}} addonplugins_willrequireupgrade, tool_vault {{/str}}</span>
         {{#str}} addonplugins_willrequireupgrade_desc, tool_vault {{/str}}
     </p>
     {{#upgradeafterrestore}}

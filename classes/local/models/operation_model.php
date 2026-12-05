@@ -31,6 +31,8 @@ use tool_vault\constants;
  * @property-read string $status
  * @property-read int $timecreated
  * @property-read int $timemodified
+ * @property-read int|null $timestarted
+ * @property-read int|null $timefinished
  * @property-read string $remotedetails
  * @property-read string $details
  * @property-read string $accesskey
@@ -58,6 +60,8 @@ abstract class operation_model {
         'remotedetails',
         'accesskey',
         'parentid',
+        'timestarted',
+        'timefinished',
     ];
 
     /**
@@ -103,8 +107,29 @@ abstract class operation_model {
      * @return $this
      */
     public function set_status(string $status): self {
+        if ($status !== $this->status) {
+            if ($status === constants::STATUS_INPROGRESS) {
+                $this->data['timestarted'] = $this->timestarted ?: time();
+                $this->data['timefinished'] = null;
+            } else if (in_array($status, [constants::STATUS_FINISHED, constants::STATUS_FAILED, constants::STATUS_FAILEDTOSTART])) {
+                $this->data['timefinished'] = time();
+            }
+        }
         $this->data['status'] = $status;
         return $this;
+    }
+
+    /**
+     * How long the operation took, if it is known
+     *
+     * @return int|null duration in seconds, null for operations that did not finish or that were made
+     *     before the start and finish time were stored
+     */
+    public function get_duration(): ?int {
+        if (!$this->timestarted || !$this->timefinished) {
+            return null;
+        }
+        return max(0, $this->timefinished - $this->timestarted);
     }
 
     /**
@@ -570,7 +595,7 @@ abstract class operation_model {
      */
     public function get_finished_time(): int {
         if (!in_array($this->status, [constants::STATUS_INPROGRESS, constants::STATUS_SCHEDULED])) {
-            return $this->timemodified;
+            return $this->timefinished ?: $this->timemodified;
         }
         return 0;
     }
@@ -584,6 +609,7 @@ abstract class operation_model {
         if (!$this->id || !$this->is_stuck()) {
             return false;
         }
+        $lastmodified = $this->get_last_modified();
 
         if ($this instanceof backup_model || $this instanceof restore_model) {
             $this->add_log('There was no activity for over ' . (constants::LOCK_TIMEOUT / 60) .
@@ -613,7 +639,10 @@ abstract class operation_model {
         if (!empty($this->get_details()['encryptionkey'])) {
             $this->set_details(['encryptionkey' => '']);
         }
-        $this->set_status(constants::STATUS_FAILED)->save();
+        $this->set_status(constants::STATUS_FAILED);
+        // The operation stopped at the last activity, not when it was noticed.
+        $this->data['timefinished'] = $lastmodified;
+        $this->save();
         return true;
     }
 

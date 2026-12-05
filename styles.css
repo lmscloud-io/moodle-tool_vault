@@ -43,8 +43,12 @@
     position: relative;
     top: -1.2em;
 } */
-.tool_vault-remotebackups .tool_vault-backupname {
+.tool_vault-backupname {
     font-weight: bold;
+}
+
+.tool_vault-badgeicon {
+    margin-inline-end: 0.25rem;
 }
 
 .tool_vault-remotebackups .tool_vault-tag {

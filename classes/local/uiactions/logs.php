@@ -16,11 +16,8 @@
 
 namespace tool_vault\local\uiactions;
 
-use tool_vault\api;
-use tool_vault\local\models\backup_model;
-use tool_vault\local\models\operation_model;
-use tool_vault\local\models\restore_model;
-use tool_vault\output\last_operation;
+use core_reportbuilder\system_report_factory;
+use tool_vault\reportbuilder\local\systemreports\history;
 
 /**
  * Backup/restore logs
@@ -46,25 +43,10 @@ class logs extends base {
      * @return array
      */
     public function export_for_template($output): array {
-        global $CFG, $USER;
-
-        $result = [];
-
-        $backups = backup_model::get_records(null, null, 0, 20); // TODO pagination?
-        $result['backups'] = [];
-        foreach ($backups as $backup) {
-            $result['backups'][] = (new \tool_vault\output\backup_details($backup, null, false))->export_for_template($output);
-        }
-        $result['haspastbackups'] = !empty($result['backups']);
-
-        $restores = restore_model::get_records(null, null, 0, 20);
-        $result['restores'] = [];
-        foreach ($restores as $restore) {
-            $result['restores'][] = (new \tool_vault\output\restore_details($restore))->export_for_template($output);
-        }
-        $result['haspastrestores'] = !empty($result['restores']);
-
-        return $result;
+        $report = system_report_factory::create(history::class, \context_system::instance(), 'tool_vault', 'history');
+        return [
+            'report' => $report->output(),
+        ];
     }
 
     /**

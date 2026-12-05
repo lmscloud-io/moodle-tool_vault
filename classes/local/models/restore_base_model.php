@@ -72,6 +72,16 @@ abstract class restore_base_model extends operation_model {
     }
 
     /**
+     * Total size of the backup that is restored
+     *
+     * @return int|null size in bytes, null if unknown
+     */
+    public function get_total_size(): ?int {
+        $size = $this->get_remote_details()['info']['totalsize'] ?? null;
+        return is_numeric($size) ? (int)$size : null;
+    }
+
+    /**
      * Get performed by
      *
      * @return string

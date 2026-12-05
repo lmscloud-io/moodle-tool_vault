@@ -273,7 +273,7 @@ class site_backup extends operation_base {
         api::update_backup($this->model->backupkey, ['totalsize' => $totalsize], constants::STATUS_FINISHED);
         $this->model
             ->set_status(constants::STATUS_FINISHED)
-            ->set_details(['encryptionkey' => ''])
+            ->set_details(['encryptionkey' => '', 'totalsize' => $totalsize])
             ->save();
         $this->add_to_log('Backup finished');
 

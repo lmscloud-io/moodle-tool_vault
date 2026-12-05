@@ -16,6 +16,7 @@
 
 namespace tool_vault\local\checks;
 
+use tool_vault\local\helpers\ui;
 use tool_vault\local\uiactions\restore_checkreport;
 
 /**
@@ -38,15 +39,16 @@ abstract class check_base_restore extends check_base {
     /**
      * Displays a badge with text
      *
-     * @param string $class one of: 'badge-info', 'badge-warning', 'badge-danger'
+     * @param string $style one of: 'info', 'warning', 'danger'
      * @param string $text text inside the badge
      * @return string
      */
-    protected function badge(string $class, string $text): string {
-        if (!in_array($class, ['badge-info', 'badge-warning', 'badge-danger'])) {
-            throw new \coding_exception('Unrecognised badge class: ' . s($class));
+    protected function badge(string $style, string $text): string {
+        if (!in_array($style, ['info', 'warning', 'danger'])) {
+            throw new \coding_exception('Unrecognised badge style: ' . s($style));
         }
-        return "<span class=\"badge {$class} mx-1\">{$text}</span><span class=\"accesshide\">. </span>";
+        $class = ui::badge_class($style);
+        return "<span class=\"{$class} mx-1\">{$text}</span><span class=\"accesshide\">. </span>";
     }
 
     /**
@@ -56,7 +58,7 @@ abstract class check_base_restore extends check_base {
      * @return string
      */
     protected function badge_error(?string $text = null): string {
-        return $this->badge('badge-danger', $text ?? get_string('error', 'moodle'));
+        return $this->badge('danger', $text ?? get_string('error', 'moodle'));
     }
 
     /**
@@ -66,7 +68,7 @@ abstract class check_base_restore extends check_base {
      * @return string
      */
     protected function badge_warning(?string $text = null): string {
-        return $this->badge('badge-warning', $text ?? get_string('warning', 'moodle'));
+        return $this->badge('warning', $text ?? get_string('warning', 'moodle'));
     }
 
     /**
@@ -76,6 +78,6 @@ abstract class check_base_restore extends check_base {
      * @return string
      */
     protected function badge_info(?string $text = null): string {
-        return $this->badge('badge-info', $text ?? get_string('statusinfo', 'moodle'));
+        return $this->badge('info', $text ?? get_string('statusinfo', 'moodle'));
     }
 }

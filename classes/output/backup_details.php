@@ -81,13 +81,14 @@ class backup_details implements \templatable {
         $timestarted = $this->remotebackup->timecreated ?? $this->backup->timecreated ?? 0;
         $timefinished = $this->remotebackup ? $this->remotebackup->get_finished_time() : $this->backup->get_finished_time();
         $description = $this->remotebackup ? $this->remotebackup->get_description() : $this->backup->get_description();
-        $totalsizestr = $this->remotebackup ? display_size($this->remotebackup->get_total_size()) :
-            ($this->backup->get_details()['totalsize'] ?? '');
+        $totalsize = $this->remotebackup ? $this->remotebackup->get_total_size() : $this->backup->get_total_size();
+        $totalsizestr = $totalsize === null ? '' : display_size($totalsize);
         $rv = [
             'backupkey' => $backupkey,
             'statusstr' => ui::format_status($status),
             'encrypted' => $encrypted,
             'encryptedstr' => ui::format_encrypted($encrypted),
+            'totalsize' => $totalsize,
             'totalsizestr' => $totalsizestr,
             'title' => get_string('backuptitle', 'tool_vault', s($backupkey)),
             'timestarted' => ui::format_time($timestarted),
@@ -124,8 +125,6 @@ class backup_details implements \templatable {
             // If there is information in the remote backup AND in the local backup, the remote one overrides.
             // All remote backups have status 'finished' and are available for restore.
             $rv['backupdetailsurl'] = restore_remotedetails::url(['backupkey' => $backupkey])->out(false);
-            $rv['totalsize'] = $this->remotebackup->get_total_size();
-            $rv['totalsizestr'] = display_size($this->remotebackup->get_total_size());
             $rv['samesite'] = $this->remotebackup->is_same_site();
             $rv['restoreallowed'] = false;
             if (api::is_cli_only()) {

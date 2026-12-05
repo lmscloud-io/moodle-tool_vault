@@ -31,6 +31,7 @@
  */
 function xmldb_tool_vault_upgrade($oldversion) {
     global $DB;
+    require_once(__DIR__ . '/upgradelib.php');
 
     $dbman = $DB->get_manager();
 
@@ -292,6 +293,24 @@ function xmldb_tool_vault_upgrade($oldversion) {
 
         // Vault savepoint reached.
         upgrade_plugin_savepoint(true, 2024101304, 'tool', 'vault');
+    }
+
+    if ($oldversion < 2026120500) {
+        // Define fields timestarted and timefinished to be added to tool_vault_operation.
+        $table = new xmldb_table('tool_vault_operation');
+        $field = new xmldb_field('timestarted', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'timemodified');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $field = new xmldb_field('timefinished', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'timestarted');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        tool_vault_fill_operation_times();
+
+        // Vault savepoint reached.
+        upgrade_plugin_savepoint(true, 2026120500, 'tool', 'vault');
     }
 
     return true;

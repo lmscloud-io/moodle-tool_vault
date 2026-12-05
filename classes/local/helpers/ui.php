@@ -50,6 +50,43 @@ class ui {
     }
 
     /**
+     * CSS classes of a badge, valid in both Bootstrap 4 (Moodle 4.5) and Bootstrap 5 (Moodle 5.0 and later)
+     *
+     * Bootstrap 5 replaced the badge-{style} and badge-pill classes with text-bg-{style} and rounded-pill,
+     * the old classes are deprecated in Moodle 5.0 and later.
+     *
+     * @param string $style one of: primary, secondary, success, danger, warning, info
+     * @param bool $outline only the border and the text are coloured
+     * @return string
+     */
+    public static function badge_class(string $style, bool $outline = false): string {
+        global $CFG;
+        if (!in_array($style, ['primary', 'secondary', 'success', 'danger', 'warning', 'info'])) {
+            throw new \coding_exception('Unrecognised badge style: ' . s($style));
+        }
+        $isbs5 = $CFG->branch >= 500;
+        $classes = $isbs5 ? 'badge rounded-pill' : 'badge badge-pill';
+        if ($outline) {
+            return $classes . ' border border-' . $style . ' text-' . $style;
+        }
+        return $classes . ($isbs5 ? ' text-bg-' : ' badge-') . $style;
+    }
+
+    /**
+     * Passphrase cell in the lists of backups: a green lock and "Yes" if the backup is protected with a passphrase
+     *
+     * @param bool $encrypted
+     * @return string
+     */
+    public static function format_passphrase(bool $encrypted): string {
+        global $OUTPUT;
+        if ($encrypted) {
+            return \html_writer::span($OUTPUT->pix_icon('i/lock', '') . get_string('yes'), 'text-success text-nowrap');
+        }
+        return \html_writer::span('&mdash;', 'text-muted');
+    }
+
+    /**
      * Format time
      *
      * @param int $time

@@ -21,6 +21,7 @@ use moodle_url;
 use tool_vault\api;
 use tool_vault\constants;
 use tool_vault\local\helpers\siteinfo;
+use tool_vault\local\helpers\ui;
 use tool_vault\local\models\dryrun_model;
 
 /**
@@ -367,6 +368,11 @@ class plugins_restore extends check_base_restore {
         $r['restoreremovemissing'] = (int)api::get_setting_checkbox('restoreremovemissing');
         $r['upgradeafterrestore'] = (int)api::get_setting_checkbox('upgradeafterrestore');
         $r['settingsurl'] = (new moodle_url('/admin/settings.php', ['section' => 'tool_vault']))->out(false);
+        $r['badgeclass'] = [
+            'danger' => ui::badge_class('danger'),
+            'warning' => ui::badge_class('warning'),
+            'info' => ui::badge_class('info'),
+        ];
         return $renderer->render_from_template('tool_vault/checks/plugins_restore_details', $r);
     }
 

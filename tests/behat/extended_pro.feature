@@ -41,7 +41,7 @@ Feature: Performing full site backup and restore with a pro account in Vault
     And I should see "Restore completed"
     And I follow "Vault - Site backup and migration"
     And I click on "History" "link" in the "region-main" "region"
-    And I click on "View details" "link" in the "Past backups on this site" "table"
+    And I open the "Backup" of my vault backup in the vault history
     And the following should exist in the "Backup details" table:
       | -1-        | -2-       |
       | Status     | Completed |
@@ -52,7 +52,7 @@ Feature: Performing full site backup and restore with a pro account in Vault
     And I should see "Collapse logs"
     And I navigate to "Server > Vault - Site backup and migration" in site administration
     And I click on "History" "link" in the "region-main" "region"
-    And I click on "View details" "link" in the "Past restores on this site" "table"
+    And I open the "Restore" of my vault backup in the vault history
     And the following should exist in the "Restore details" table:
       | -1-        | -2-       |
       | Status     | Completed |

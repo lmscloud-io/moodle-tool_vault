@@ -154,4 +154,19 @@ class behat_tool_vault extends behat_base {
         $this->execute('behat_action_menu::i_open_the_action_menu_in', [$backupname, 'table_row']);
         $this->execute('behat_action_menu::i_choose_in_the_open_action_menu', [$item]);
     }
+
+    /**
+     * Open the details of an operation with the last backup we made, from the history page
+     *
+     * @When /^I open the "(?P<type_string>(?:[^"]|\\")*)" of my vault backup in the vault history$/
+     * @param string $type type of the operation as displayed in the history: Backup, Restore or Pre-check
+     */
+    public function i_open_the_operation_of_my_vault_backup_in_the_vault_history($type) {
+        $backupname = get_config('tool_vault', 'behat_backup_name');
+        $xpath = "//table[contains(concat(' ', normalize-space(@class), ' '), ' reportbuilder-table ')]/tbody/tr" .
+            "[.//span[contains(concat(' ', normalize-space(@class), ' '), ' tool_vault-optype ')]" .
+            "[normalize-space(.) = " . behat_context_helper::escape($type) . "]]" .
+            "//a[normalize-space(.) = " . behat_context_helper::escape($backupname) . "]";
+        $this->execute('behat_general::i_click_on', [$xpath, 'xpath_element']);
+    }
 }

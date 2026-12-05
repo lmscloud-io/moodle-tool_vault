@@ -157,18 +157,13 @@ class remote_backups_table extends \flexible_table {
     }
 
     /**
-     * Column encrypted: a lock icon if the backup is protected with a passphrase
+     * Column encrypted: a lock and "Yes" if the backup is protected with a passphrase
      *
      * @param remote_backup $backup
      * @return string
      */
     public function col_encrypted(remote_backup $backup): string {
-        global $OUTPUT;
-        if ($backup->get_encrypted()) {
-            $title = get_string('withpassphrase', 'tool_vault');
-            return $OUTPUT->pix_icon('i/lock', $title, 'moodle', ['class' => 'icon text-success']);
-        }
-        return html_writer::span('&mdash;', 'text-muted');
+        return ui::format_passphrase($backup->get_encrypted());
     }
 
     /**

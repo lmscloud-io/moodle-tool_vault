@@ -141,6 +141,7 @@ final class remote_backups_table_test extends \advanced_testcase {
 
         set_config('allowrestore', 1, 'tool_vault');
         $html = $this->render_table($backups);
+        $this->assertStringContainsString(ui::format_passphrase(true), $html);
         $this->assertStringContainsString(get_string('viewdetails', 'tool_vault'), $html);
         $this->assertMatchesRegularExpression('|data-action="startdryrun"[^>]*data-backupkey="KEY001"|', $html);
         $this->assertMatchesRegularExpression('|data-action="startrestore"[^>]*data-encrypted="1"|', $html);

@@ -55,7 +55,7 @@ class restore_details extends base {
             $data = (new \tool_vault\output\restore_details($restore))->export_for_template($output);
             return $output->render_from_template('tool_vault/restore_details', $data);
         } else if ($dryrun = dryrun_model::get_by_id($id)) {
-            $remotebackup = api::get_remote_backups()[$dryrun->backupkey] ?? null;
+            $remotebackup = api::is_registered() ? (api::get_remote_backups()[$dryrun->backupkey] ?? null) : null;
             $data = (new dryrun(new site_restore_dryrun($dryrun), $remotebackup))->export_for_template($output);
             return $output->render_from_template('tool_vault/dryrun', $data);
         } else {

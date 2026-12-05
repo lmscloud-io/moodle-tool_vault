@@ -12,7 +12,11 @@ All notable changes to the tool_vault plugin will be documented in this file.
 ### Changed
 - The list of remote backups on the restore page can be sorted and is split into pages,
   and the actions for each backup are in a menu.
+- The history page shows backups, restores and restore pre-checks in one list, split into pages,
+  with their size and duration.
 ### Fixed
+- Badges in the restore pre-check results no longer use styles that are deprecated in Moodle 5.0 and later.
+- The details of a past backup or restore pre-check can be viewed when no API key is set.
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.
 

@@ -135,6 +135,16 @@ class backup_model extends operation_model {
     }
 
     /**
+     * Total size of the backup
+     *
+     * @return int|null size in bytes, null for backups that did not finish or that were made before the size was stored
+     */
+    public function get_total_size(): ?int {
+        $size = $this->get_details()['totalsize'] ?? null;
+        return is_numeric($size) ? (int)$size : null;
+    }
+
+    /**
      * Get performed by
      *
      * @return string
