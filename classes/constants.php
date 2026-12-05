@@ -102,6 +102,8 @@ class constants {
     const DBFILE_SIZE = 1024 * 1024 * 2; // 2 Mb.
     /** @var int */
     const UPLOAD_SIZE = 1024 * 1024 * 1024; // 1 Gb.
+    /** @var string directory in dataroot for the hard links to the files during the files backup */
+    const DATAROOT_BACKUP_LINKS_DIR = '__vault_backup__';
     /** @var int */
     const FILES_BATCH = 5000;
 

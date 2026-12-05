@@ -46,6 +46,8 @@ class site_backup extends operation_base {
     protected $prechecks = [];
     /** @var files_backup[] */
     protected $filesbackups = [];
+    /** @var string|null directory for the hard links to the files in the local file storage */
+    protected $linkdir = null;
 
     /**
      * Constructor
@@ -507,19 +509,49 @@ class site_backup extends operation_base {
         $filename = substr($chash, 0, 2) .
             DIRECTORY_SEPARATOR . substr($chash, 2, 2) .
             DIRECTORY_SEPARATOR . $chash;
-        $fullpath = $tempdir . DIRECTORY_SEPARATOR . $filename;
-        if (!file_exists(dirname($fullpath))) {
-            mkdir(dirname($fullpath), $CFG->directorypermissions, true);
+        $fullpath = $this->link_file_content($file, $filename);
+        if ($fullpath === null) {
+            $fullpath = $tempdir . DIRECTORY_SEPARATOR . $filename;
+            if (!file_exists(dirname($fullpath))) {
+                mkdir(dirname($fullpath), $CFG->directorypermissions, true);
+            }
+            if (!$file->copy_content_to($fullpath)) {
+                $this->add_to_log('- can not back up file with contenthash ' . $chash . ' - skipping', constants::LOGLEVEL_WARNING);
+                return false;
+            }
         }
-        if ($file->copy_content_to($fullpath)) {
-            $ext = pathinfo($file->get_filename(), PATHINFO_EXTENSION);
-            $isarchive = in_array(strtolower($ext), constants::COMPRESSED_FILE_EXTENSIONS);
-            $this->get_files_backup(constants::FILENAME_FILEDIR)
-                ->add_file($fullpath, $filename, true, true, $isarchive);
-            return true;
+        $ext = pathinfo($file->get_filename(), PATHINFO_EXTENSION);
+        $isarchive = in_array(strtolower($ext), constants::COMPRESSED_FILE_EXTENSIONS);
+        $this->get_files_backup(constants::FILENAME_FILEDIR)
+            ->add_file($fullpath, $filename, true, true, $isarchive);
+        return true;
+    }
+
+    /**
+     * Make a hard link to the file in the local file storage instead of copying it
+     *
+     * The link takes no disk space and keeps the content even if the file is removed from the file storage
+     * before the archive is written. It is not created in the backup temp dir: it has the modification time
+     * of the original file and the temp files cleanup task would delete it if the file is older than a week.
+     *
+     * @param \stored_file $file
+     * @param string $filename relative path of the file in the archive
+     * @return string|null path to the link, null if the file is not stored locally or can not be linked
+     */
+    protected function link_file_content(\stored_file $file, string $filename): ?string {
+        global $CFG;
+        if ($this->linkdir === null || !function_exists('link')) {
+            return null;
         }
-        $this->add_to_log('- can not back up file with contenthash ' . $chash . ' - skipping', constants::LOGLEVEL_WARNING);
-        return false;
+        $filesystem = get_file_storage()->get_file_system();
+        if (!$filesystem->is_file_readable_locally_by_storedfile($file)) {
+            return null;
+        }
+        $path = $this->linkdir . DIRECTORY_SEPARATOR . $filename;
+        if (!file_exists(dirname($path))) {
+            mkdir(dirname($path), $CFG->directorypermissions, true);
+        }
+        return @link($filesystem->get_local_path_from_storedfile($file), $path) ? $path : null;
     }
 
     /**
@@ -533,6 +565,11 @@ class site_backup extends operation_base {
         $this->add_to_log('Starting files backup');
         $fs = get_file_storage();
         $dir = tempfiles::make_temp_dir('mainfilesbackup-');
+        try {
+            $this->linkdir = tempfiles::make_dataroot_dir(constants::DATAROOT_BACKUP_LINKS_DIR);
+        } catch (\Throwable $t) {
+            $this->add_to_log('Files will be copied instead of linked: ' . $t->getMessage(), constants::LOGLEVEL_WARNING);
+        }
         $filesbackup = $this->get_files_backup(constants::FILENAME_FILEDIR);
         $lasthash = ($lastfile = $filesbackup->get_last_backedup_file()) ? basename($lastfile) : null;
         $cntexported = 0;
@@ -557,6 +594,10 @@ class site_backup extends operation_base {
 
         $filesbackup->finish();
         tempfiles::remove_temp_dir($dir);
+        if ($this->linkdir !== null) {
+            tempfiles::remove_temp_dir($this->linkdir);
+            $this->linkdir = null;
+        }
         $this->add_to_log('Finished files backup, ' . $cntexported . ' files exported');
     }
 

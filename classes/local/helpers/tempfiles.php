@@ -28,6 +28,24 @@ class tempfiles {
     protected static $createddirs = [];
 
     /**
+     * Make an empty temporary directory directly in dataroot
+     *
+     * Unlike the backup temp dir, dataroot is not cleaned by the temp files cleanup task, and it is usually
+     * on the same disk as the files. The directory is removed with the other temporary directories.
+     *
+     * @param string $name name of the directory, must be skipped in the dataroot backup and restore
+     * @return string
+     */
+    public static function make_dataroot_dir(string $name): string {
+        global $CFG;
+        $dir = $CFG->dataroot . DIRECTORY_SEPARATOR . $name;
+        self::remove_temp_dir($dir);
+        make_writable_directory($dir);
+        self::$createddirs[$dir] = true;
+        return $dir;
+    }
+
+    /**
      * Make temporary directory within backup temp dir
      *
      * @param string $prefix

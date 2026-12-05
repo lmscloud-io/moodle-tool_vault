@@ -11,6 +11,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
 - On Moodle 4.5 and above the plugin page shows a warning that the newer release of the plugin is recommended
   for this Moodle version.
 ### Changed
+- The files backup links the files that are stored on the local disk instead of copying them,
+  so it needs much less temporary disk space.
 - The backup pre-check in the CLI (`--dryrun`) runs and shows the backup options even when no more backups
   are allowed today, and ends with a warning instead of failing.
 ### Fixed
