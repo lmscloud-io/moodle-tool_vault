@@ -307,6 +307,7 @@ final class site_backup_test extends \advanced_testcase {
     }
 
     public function test_export_filedir(): void {
+        global $CFG;
         $this->resetAfterTest();
 
         $sitebackup = $this->create_site_backup();
@@ -326,7 +327,43 @@ final class site_backup_test extends \advanced_testcase {
         $this->assertTrue(file_exists($dir . '/' . substr($emptyfile, 0, 2) . '/' .
             substr($emptyfile, 2, 2) . '/' . $emptyfile));
 
+        // The files were linked, the links are removed and the original files are still in the file storage.
+        $this->assertFileDoesNotExist($CFG->dataroot . '/' . constants::DATAROOT_BACKUP_LINKS_DIR);
+        $this->assertFileExists(($CFG->filedir ?? $CFG->dataroot . '/filedir') . '/' . substr($emptyfile, 0, 2) . '/' .
+            substr($emptyfile, 2, 2) . '/' . $emptyfile);
+
         tempfiles::remove_temp_dir($dir);
+    }
+
+    /**
+     * Files in the local file storage are hard linked, the link keeps the content when the file is removed
+     */
+    public function test_link_file_content(): void {
+        $this->resetAfterTest();
+        $file = get_file_storage()->create_file_from_string([
+            'contextid' => \context_system::instance()->id,
+            'component' => 'tool_vault',
+            'filearea' => 'test',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'hello.txt',
+        ], 'Hello linked world!');
+        $localpath = get_file_storage()->get_file_system()->get_local_path_from_storedfile($file);
+        $sitebackup = $this->create_site_backup();
+        $method = new \ReflectionMethod($sitebackup, 'link_file_content');
+
+        // Without the directory for the links the file is copied instead.
+        $this->assertNull($method->invoke($sitebackup, $file, 'ab/cd/hello'));
+
+        $linkdir = tempfiles::make_dataroot_dir(constants::DATAROOT_BACKUP_LINKS_DIR);
+        (new \ReflectionProperty($sitebackup, 'linkdir'))->setValue($sitebackup, $linkdir);
+        $path = $method->invoke($sitebackup, $file, 'ab/cd/hello');
+        $this->assertSame($linkdir . '/ab/cd/hello', $path);
+        $this->assertSame(fileinode($localpath), fileinode($path));
+
+        unlink($localpath);
+        $this->assertSame('Hello linked world!', file_get_contents($path));
+        tempfiles::remove_temp_dir($linkdir);
     }
 
     /**

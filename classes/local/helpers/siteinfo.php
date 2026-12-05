@@ -18,6 +18,7 @@ namespace tool_vault\local\helpers;
 
 use core_component;
 use tool_vault\api;
+use tool_vault\constants;
 use tool_vault\local\xmldb\dbtable;
 
 /**
@@ -169,8 +170,9 @@ class siteinfo {
                 'behattestdir.txt',
                 'behat_dump',
                 'behat',
-                // Vault temp dir.
+                // Vault temp dirs.
                 '__vault_restore__',
+                constants::DATAROOT_BACKUP_LINKS_DIR,
             ]) || preg_match('/^\\./', $path);
     }
 

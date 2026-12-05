@@ -14,6 +14,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
   and the actions for each backup are in a menu.
 - The history page shows backups, restores and restore pre-checks in one list, split into pages,
   with their size and duration.
+- The files backup links the files that are stored on the local disk instead of copying them,
+  so it needs much less temporary disk space.
 - The backup pre-check in the CLI (`--dryrun`) runs and shows the backup options even when no more backups
   are allowed today, and ends with a warning instead of failing.
 ### Fixed
