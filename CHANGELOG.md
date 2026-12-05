@@ -26,6 +26,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
     are now escaped in the output, including the restore pre-check results.
   - Stricter check that the passphrase-derived encryption key is only sent to AWS S3.
   - The pre-check no longer saves values of config.php settings that are not included in the backup.
+  - The privacy provider declares the names and email addresses of the administrators stored with
+    the backups and restores, and can export and delete them.
 
 ## [3.9.19] - 2026-07-26
 ### Fixed
