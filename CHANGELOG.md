@@ -31,6 +31,9 @@ All notable changes to the tool_vault plugin will be documented in this file.
   the backups and restores, and can export and delete them.
 - When a backup archive can not be written, for example because the disk quota is exceeded, the backup
   fails with this reason instead of an unrelated PHP error.
+- Backups and restores wait up to 15 minutes for the tasks that were already running in other cron
+  processes to finish, so that these tasks do not change the data during the backup or restore.
+  A restore does not start if they are still running.
 
 ## [4.5.3] - 2026-09-29
 ### Added

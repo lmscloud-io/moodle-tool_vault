@@ -23,6 +23,7 @@ use tool_vault\local\checks\version_restore;
 use tool_vault\local\helpers\dbops;
 use tool_vault\local\helpers\files_restore;
 use tool_vault\local\helpers\plugindata;
+use tool_vault\local\helpers\running_tasks;
 use tool_vault\local\helpers\siteinfo;
 use tool_vault\local\helpers\tempfiles;
 use tool_vault\local\models\backup_model;
@@ -189,6 +190,7 @@ class site_restore extends operation_base {
      * @throws \moodle_exception
      */
     public function execute() {
+        running_tasks::wait($this, true);
         if (!$this->is_resumed()) {
             $this->add_to_log('Preparing to restore');
 
