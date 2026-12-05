@@ -813,11 +813,16 @@ class api {
     /**
      * When scheduling new backup check if server allows it
      *
+     * @param bool $reportlimits return the reason in 'backupnotallowed' instead of failing when a backup
+     *     can not be started now (for example, the daily limit is reached)
      * @return array
      * @throws \moodle_exception
      */
-    public static function precheck_backup_allowed() {
+    public static function precheck_backup_allowed(bool $reportlimits = false) {
         $info = ['precheckonly' => 1, 'vaultversion' => get_config('tool_vault', 'version')];
+        if ($reportlimits) {
+            $info['reportlimits'] = 1;
+        }
         return self::api_call('backups', 'PUT', $info);
     }
 

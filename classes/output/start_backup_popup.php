@@ -41,6 +41,7 @@ class start_backup_popup {
      *      - cansettags (bool) - can user set tags for the backup
      *      - existingtags (array of strings) - tags used in the previous backups, suggestions only
      *      - notifybackups (bool) - account owner will be emailed when backup finishes
+     *      - backupnotallowed (string|null) - why a backup can not be started now (only returned when requested)
      */
     public function __construct(array $precheckresults) {
         $this->precheckresults = $precheckresults;
@@ -150,6 +151,16 @@ class start_backup_popup {
     }
 
     /**
+     * Why a backup can not be started now, for example, the daily limit is reached
+     *
+     * @return string|null null if the backup is allowed
+     */
+    public function get_backup_not_allowed(): ?string {
+        $reason = $this->precheckresults['backupnotallowed'] ?? null;
+        return (is_string($reason) && strlen($reason)) ? $reason : null;
+    }
+
+    /**
      * Is the storage with this id available for this API key
      *
      * @param string $bucketid
@@ -217,6 +228,10 @@ class start_backup_popup {
             } else {
                 $clihelper->cli_writeln(get_string('startbackup_noenc_desc', 'tool_vault'));
             }
+        }
+        if ($reason = $this->get_backup_not_allowed()) {
+            $clihelper->cli_writeln('');
+            $clihelper->cli_writeln('Warning: backups are not possible at the moment. ' . $reason);
         }
     }
 }

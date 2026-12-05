@@ -78,7 +78,11 @@ if (!$operation->safe_start_and_execute((int)getmypid())) {
 
 cli_writeln("");
 if ($precheckonly && ($precheckresults = $operation->get_model()->get_details()['precheckresults'] ?? null)) {
-    (new start_backup_popup($precheckresults))->display_in_cli($clihelper);
+    $popup = new start_backup_popup($precheckresults);
+    $popup->display_in_cli($clihelper);
+    if ($popup->get_backup_not_allowed() !== null) {
+        die(1);
+    }
 } else {
     cli_writeln("Backup key: " . $operation->get_backup_key());
 }
