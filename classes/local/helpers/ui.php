@@ -40,6 +40,26 @@ class ui {
     }
 
     /**
+     * Warning that a newer release series of the plugin is recommended for this Moodle version
+     *
+     * This release series (3.9.x) supports Moodle 3.9 - 5.1, but for Moodle 4.5 and above there is
+     * a newer release series of the plugin.
+     *
+     * @return string|null warning text (HTML) or null if the Moodle version is lower than 4.5
+     */
+    public static function newer_release_recommended(): ?string {
+        global $CFG;
+        if ($CFG->version < 2024100700) {
+            return null;
+        }
+        $url = 'https://marketplace.moodle.com/plugins/tool_vault';
+        return get_string('newerreleaserecommended', 'tool_vault', (object)[
+            'moodleversion' => moodle_major_version(),
+            'link' => \html_writer::link($url, $url),
+        ]);
+    }
+
+    /**
      * Link to progress page of backup/restore
      *
      * @param array $params

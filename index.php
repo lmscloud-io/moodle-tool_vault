@@ -43,4 +43,7 @@ $renderer = $PAGE->get_renderer('tool_vault');
 
 echo $renderer->header();
 echo $section->display($renderer);
+if ($warning = \tool_vault\local\helpers\ui::newer_release_recommended()) {
+    echo $renderer->notification($warning, \core\output\notification::NOTIFY_WARNING);
+}
 echo $renderer->footer();

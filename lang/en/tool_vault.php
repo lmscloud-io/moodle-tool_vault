@@ -184,6 +184,7 @@ $string['moodleversion_success'] = 'Moodle version matches';
 $string['moodleversion_success_withautoupgrade'] = 'Restore can be performed. Vault will automatically run the Moodle upgrade process as part of the restore.';
 $string['moodleversion_success_withextraupgrade'] = 'Restore can be performed. Vault will upgrade the site from {$a->backuprelease} to {$a->intermediaryrelease} and then perform a standard Moodle upgrade to {$a->currentrelease}.';
 $string['moodleversion_success_withupgrade'] = 'Restore can be performed but you will need to run the Moodle upgrade process after it completes.';
+$string['newerreleaserecommended'] = 'This version of the plugin is mainly intended for Moodle 3.9 - 4.4 and it is only maintained for security and bug fixes. For Moodle {$a->moodleversion} we recommend downloading the latest release of the plugin from {$a->link}.';
 $string['nobackupsavailable'] = 'There are no remote backups avaiable for restore';
 $string['nopastbackups'] = "You don't have any past backups";
 $string['nopastrestores'] = "You don't have any past restores";
