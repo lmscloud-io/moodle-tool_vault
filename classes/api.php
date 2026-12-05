@@ -543,14 +543,34 @@ class api {
             return true;
         }
         try {
-            self::api_call('validateapikey', 'GET', [], null, true, $apikey);
+            $result = self::api_call('validateapikey', 'GET', [], null, true, $apikey);
         } catch (api_exception $e) {
             if ($e->getCode() == 401) {
                 return false;
             }
             throw $e;
         }
+        self::store_config('notifyrestores', empty($result['notifyrestores']) ? '0' : '1');
+        self::store_config('canviewtags', empty($result['permissions']['canviewtags']) ? '0' : '1');
         return true;
+    }
+
+    /**
+     * Can backup tags be viewed with this API key (as of the last API key validation)
+     *
+     * @return bool
+     */
+    public static function get_can_view_tags(): bool {
+        return !empty(self::get_config('canviewtags'));
+    }
+
+    /**
+     * Will the account owner be emailed when the restore finishes (as of the last API key validation)
+     *
+     * @return bool
+     */
+    public static function get_notify_restores(): bool {
+        return !empty(self::get_config('notifyrestores'));
     }
 
     /**

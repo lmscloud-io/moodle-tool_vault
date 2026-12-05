@@ -38,6 +38,9 @@ class start_backup_popup {
      *      - canchangeexpiration (bool) - can user change backup expiration or should it be locked
      *      - buckets (array: id,label,isdefault,encryption,type) - available storage options
      *      - limit (int) - maximum size of backup allowed, in bytes, archived
+     *      - cansettags (bool) - can user set tags for the backup
+     *      - existingtags (array of strings) - tags used in the previous backups, suggestions only
+     *      - notifybackups (bool) - account owner will be emailed when backup finishes
      */
     public function __construct(array $precheckresults) {
         $this->precheckresults = $precheckresults;
@@ -116,6 +119,34 @@ class start_backup_popup {
      */
     public function get_limit(): int {
         return (int)($this->precheckresults['limit'] ?? 0);
+    }
+
+    /**
+     * Can user set tags for the backup
+     *
+     * @return bool
+     */
+    public function get_can_set_tags(): bool {
+        return !empty($this->precheckresults['cansettags']);
+    }
+
+    /**
+     * Tags used in the previous backups (suggestions only, user can add new tags)
+     *
+     * @return string[]
+     */
+    public function get_existing_tags(): array {
+        $tags = $this->precheckresults['existingtags'] ?? [];
+        return is_array($tags) ? array_values(array_filter($tags, fn($tag) => is_string($tag) && strlen($tag))) : [];
+    }
+
+    /**
+     * Will the account owner be emailed when the backup finishes
+     *
+     * @return bool
+     */
+    public function get_notify_backups(): bool {
+        return !empty($this->precheckresults['notifybackups']);
     }
 
     /**

@@ -54,6 +54,7 @@ $params = [
     'backupkey' => $clihelper->get_cli_option('backupkey'),
     'passphrase' => $clihelper->get_cli_option('passphrase'),
     'resume' => $clihelper->get_cli_option('resume'),
+    'nomail' => (bool)$clihelper->get_cli_option('nomail'),
 ];
 
 try {

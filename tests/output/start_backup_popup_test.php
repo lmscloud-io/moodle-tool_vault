@@ -1,0 +1,56 @@
+<?php
+// This file is part of plugin tool_vault - https://lmsvault.io
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace tool_vault\output;
+
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_vault\output\start_backup_popup::class)]
+/**
+ * Tests for the start backup popup
+ *
+ * @covers      \tool_vault\output\start_backup_popup
+ * @package     tool_vault
+ * @category    test
+ * @copyright   2026 Marina Glancy
+ * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+final class start_backup_popup_test extends \advanced_testcase {
+    /**
+     * Tags and notification options returned by the backup precheck
+     */
+    public function test_tags_and_notify(): void {
+        $popup = new start_backup_popup([
+            'cansettags' => true,
+            'existingtags' => ['prod', '', 'weekly', 5],
+            'notifybackups' => true,
+        ]);
+        $this->assertTrue($popup->get_can_set_tags());
+        $this->assertSame(['prod', 'weekly'], $popup->get_existing_tags());
+        $this->assertTrue($popup->get_notify_backups());
+    }
+
+    /**
+     * Older API versions do not return tags and notification options
+     */
+    public function test_tags_and_notify_missing(): void {
+        $popup = new start_backup_popup(['expiredays' => 7]);
+        $this->assertFalse($popup->get_can_set_tags());
+        $this->assertSame([], $popup->get_existing_tags());
+        $this->assertFalse($popup->get_notify_backups());
+
+        $popup = new start_backup_popup(['existingtags' => 'prod']);
+        $this->assertSame([], $popup->get_existing_tags());
+    }
+}

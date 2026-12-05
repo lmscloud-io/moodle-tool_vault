@@ -75,7 +75,12 @@ class start_restore_form extends dynamic_form {
             $op = site_restore_dryrun::schedule(['backupkey' => $backupkey, 'passphrase' => $passphrase]);
             return \tool_vault\local\uiactions\restore_details::url(['id' => $op->get_model()->id])->out(false);
         } else {
-            $params = ['backupkey' => $backupkey, 'passphrase' => $passphrase, 'resume' => $this->is_resume()];
+            $params = [
+                'backupkey' => $backupkey,
+                'passphrase' => $passphrase,
+                'resume' => $this->is_resume(),
+                'nomail' => isset($data->notify) && empty($data->notify),
+            ];
             if ($this->is_resume()) {
                 $model = \tool_vault\local\models\restore_model::get_restore_to_resume();
                 api::validate_backup($model->backupkey, $passphrase);
@@ -152,6 +157,10 @@ class start_restore_form extends dynamic_form {
             $mform->addElement('html', \html_writer::tag('p', get_string('enterpassphrase', 'tool_vault')));
             $mform->addElement('text', 'passphrase', get_string('passphrase', 'tool_vault'));
             $mform->setType('passphrase', PARAM_RAW_TRIMMED);
+        }
+        if (!$this->is_dry_run() && !$this->is_resume() && api::get_notify_restores()) {
+            $mform->addElement('advcheckbox', 'notify', '', get_string('startrestore_notify', 'tool_vault'));
+            $mform->setDefault('notify', 1);
         }
     }
 

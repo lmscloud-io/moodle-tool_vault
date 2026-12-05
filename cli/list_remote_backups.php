@@ -46,12 +46,19 @@ $PAGE->set_url(\tool_vault\local\helpers\ui::baseurl());
 $renderer = $PAGE->get_renderer('tool_vault');
 
 $backups = \tool_vault\api::get_remote_backups(false);
+$filtertag = (string)$clihelper->get_cli_option('tag');
+$showtags = (bool)$clihelper->get_cli_option('showtags');
 $table = [];
 foreach ($backups as $backup) {
+    if (strlen($filtertag) && !$backup->has_tag($filtertag)) {
+        continue;
+    }
     $timestarted = \tool_vault\local\helpers\ui::format_time_cli($backup->timecreated);
     $description = $backup->get_description();
+    $tags = $showtags ? $backup->get_tags() : [];
     $table[$backup->backupkey] = trim($timestarted . "\n" . $description) .
-        ($backup->get_encrypted() ? "\n" . get_string('withpassphrase', 'tool_vault') : '');
+        ($backup->get_encrypted() ? "\n" . get_string('withpassphrase', 'tool_vault') : '') .
+        ($tags ? "\n" . get_string('tags', 'tool_vault') . ': ' . implode(', ', $tags) : '');
 }
 $table = array_reverse($table, true);
 echo $clihelper->print_table($table);

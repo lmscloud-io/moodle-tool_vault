@@ -328,4 +328,39 @@ final class site_backup_test extends \advanced_testcase {
 
         tempfiles::remove_temp_dir($dir);
     }
+
+    /**
+     * Tags and the nomail flag are stored when scheduling and sent to the API when starting
+     */
+    public function test_backup_key_params_with_tags_and_nomail(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $backup = site_backup::schedule([
+            'description' => 'Test',
+            'tags' => [' prod ', '', 'weekly', 'prod', '<b>x</b>'],
+            'nomail' => true,
+        ]);
+        $this->assertSame(['prod', 'weekly', 'x'], $backup->get_model()->get_details()['tags']);
+        $params = $backup->get_backup_key_params();
+        $this->assertSame(['prod', 'weekly', 'x'], $params['tags']);
+        $this->assertTrue($params['nomail']);
+
+        api::set_api_key('phpunit');
+        \curl::mock_response(json_encode(['backupkey' => 'abcdef']));
+        $backup->start(0);
+        $this->assertSame('abcdef', $backup->get_backup_key());
+    }
+
+    /**
+     * Without tags and the nomail flag the API receives the same parameters as before
+     */
+    public function test_backup_key_params_without_tags_and_nomail(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $backup = site_backup::schedule(['description' => 'Test', 'tags' => [' ', ''], 'nomail' => false]);
+        $params = $backup->get_backup_key_params();
+        $this->assertArrayNotHasKey('tags', $params);
+        $this->assertArrayNotHasKey('nomail', $params);
+        $this->assertSame(['description', 'encrypted', 'bucket', 'expiredays'], array_keys($params));
+    }
 }

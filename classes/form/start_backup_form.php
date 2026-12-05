@@ -87,6 +87,8 @@ class start_backup_form extends dynamic_form {
             'description' => $data->description ?? null,
             'bucket' => $data->bucket ?? '',
             'expiredays' => $data->expiredays ?? 0,
+            'tags' => $data->tags ?? [],
+            'nomail' => isset($data->notify) && empty($data->notify),
         ]);
         $url = \tool_vault\local\helpers\ui::progressurl(['accesskey' => $backup->get_model()->accesskey]);
         return $url->out(false);
@@ -136,6 +138,18 @@ class start_backup_form extends dynamic_form {
         $mform->addRule('description', get_string('maximumchars', '', 255), 'maxlength', 255, 'client');
         $mform->setType('description', PARAM_NOTAGS);
 
+        if ($this->get_info()->get_can_set_tags()) {
+            $existingtags = $this->get_info()->get_existing_tags();
+            $mform->addElement(
+                'autocomplete',
+                'tags',
+                get_string('tags', 'tool_vault'),
+                array_combine($existingtags, $existingtags),
+                ['multiple' => true, 'tags' => true]
+            );
+            $mform->setType('tags', PARAM_NOTAGS);
+        }
+
         $limit = $this->get_info()->get_limit();
         $showupgrademessage = !$this->get_info()->get_can_change_expiration() || $limit > 0;
 
@@ -152,6 +166,10 @@ class start_backup_form extends dynamic_form {
         $mform->setDefault('expiredays', $this->get_info()->get_expiration_days() ?: '');
         if (!$this->get_info()->get_can_change_expiration()) {
             $textel->freeze();
+        }
+        if ($this->get_info()->get_notify_backups()) {
+            $mform->addElement('advcheckbox', 'notify', '', get_string('startbackup_notify', 'tool_vault'));
+            $mform->setDefault('notify', 1);
         }
         if ($limit) {
             $mform->addElement('html', \html_writer::tag(

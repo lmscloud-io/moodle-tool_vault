@@ -22,7 +22,21 @@
         "lastbackup": {
             "title": "Title",
             "details": "Details"
-        }
+        },
+        "remotebackupsupdateurl": "#",
+        "remotebackupstime": "4/12/26, 10:00",
+        "hastags": true,
+        "remotebackups": [
+            {
+                "description": "Backup of my site",
+                "backupkey": "abcdef",
+                "backupdetailsurl": "#",
+                "tags": "prod, weekly",
+                "timestarted": "4/12/26, 09:00",
+                "totalsizestr": "10 MB",
+                "encryptedstr": "No"
+            }
+        ]
     }
 
 }}
@@ -54,6 +68,7 @@
         <thead>
             <tr>
                 <th>{{#str}} backup, tool_vault {{/str}}</th>
+                {{#hastags}}<th>{{#str}} tags, tool_vault {{/str}}</th>{{/hastags}}
                 <th>{{#str}} date, moodle {{/str}}</th>
                 <th>{{#str}} size, moodle {{/str}}</th>
                 <th>{{#str}} withpassphrase, tool_vault {{/str}}</th>
@@ -67,6 +82,7 @@
                 {{{description}}}<br>
                 <b>{{#str}} backupkey, tool_vault {{/str}}:</b> <a href="{{backupdetailsurl}}">{{backupkey}}</a>
             </td>
+            {{#hastags}}<td>{{tags}}</td>{{/hastags}}
             <td>{{timestarted}}</td>
             <td>{{totalsizestr}}</td>
             <td>{{encryptedstr}}</td>

@@ -81,4 +81,24 @@ final class api_test extends \advanced_testcase {
     public function test_is_s3_url(?string $url, bool $expected): void {
         $this->assertSame($expected, api::is_s3_url($url));
     }
+
+    /**
+     * Validating the API key remembers whether the restores will be emailed
+     */
+    public function test_validate_api_key_stores_notifyrestores(): void {
+        $this->resetAfterTest();
+        $this->assertFalse(api::get_notify_restores());
+        $this->assertFalse(api::get_can_view_tags());
+
+        \curl::mock_response(json_encode(['notifyrestores' => true, 'permissions' => ['canviewtags' => true]]));
+        $this->assertTrue(api::validate_api_key('abcdefghijklmnop'));
+        $this->assertTrue(api::get_notify_restores());
+        $this->assertTrue(api::get_can_view_tags());
+
+        // Older API versions do not return these fields.
+        \curl::mock_response(json_encode([]));
+        $this->assertTrue(api::validate_api_key('abcdefghijklmnop'));
+        $this->assertFalse(api::get_notify_restores());
+        $this->assertFalse(api::get_can_view_tags());
+    }
 }
