@@ -53,8 +53,13 @@ operation_model::fail_all_stuck_operations();
 // Validate all arguments.
 $clihelper->validate_cli_options();
 $precheckonly = $clihelper->get_cli_option('dryrun');
-if (!$precheckonly && strlen((string)$clihelper->get_cli_option('storage')) && api::is_registered()) {
-    $clihelper->validate_storage(new start_backup_popup(api::precheck_backup_allowed()));
+if (!$precheckonly && api::is_registered()) {
+    try {
+        $popup = new start_backup_popup(api::precheck_backup_allowed());
+    } catch (\Exception $e) {
+        cli_error($e->getMessage());
+    }
+    $clihelper->validate_storage($popup);
 }
 
 if ($precheckonly) {

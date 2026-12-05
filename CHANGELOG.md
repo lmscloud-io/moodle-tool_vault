@@ -21,6 +21,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
 - The details of a past backup or restore pre-check can be viewed when no API key is set.
 - The backup CLI script stops with the list of the available storage when the `--storage` value is not
   one of them, instead of making the backup in the default storage.
+- The backup CLI script checks that a backup is allowed before starting it, so an error such as the
+  daily backup limit no longer leaves a failed backup in the history.
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.
 
