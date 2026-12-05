@@ -27,6 +27,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
   on the backup, restore and pre-check details pages.
 - The privacy provider declares the names and email addresses of the administrators stored with
   the backups and restores, and can export and delete them.
+- When a backup archive can not be written, for example because the disk quota is exceeded, the backup
+  fails with this reason instead of an unrelated PHP error.
 
 ## [4.5.3] - 2026-09-29
 ### Added

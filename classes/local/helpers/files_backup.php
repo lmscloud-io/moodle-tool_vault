@@ -122,13 +122,27 @@ class files_backup {
      * @param bool $startnew start new archive
      */
     public function finish(bool $startnew = false) {
+        $closeerror = null;
         if ($this->ziparchive) {
-            $this->ziparchive->close();
+            // ZipArchive reads the added files and writes the archive only when it is closed.
+            error_clear_last();
+            if (!@$this->ziparchive->close()) {
+                $closeerror = error_get_last()['message'] ?? '';
+            }
             $this->ziparchive = null;
         }
 
         if (!empty($this->currentbackupfile->get_detail('lastfile'))) {
             $zipfilepath = $this->get_archive_file_path();
+            if ($closeerror !== null || !file_exists($zipfilepath)) {
+                throw new \moodle_exception(
+                    'error_cannotwritezip',
+                    'tool_vault',
+                    '',
+                    $this->currentbackupfile->get_file_name(),
+                    $closeerror
+                );
+            }
             $this->currentbackupfile->set_filesize(filesize($zipfilepath));
             api::upload_backup_file($this->sitebackup, $zipfilepath, $this->currentbackupfile);
             $this->currentbackupfile->set_status(constants::STATUS_FINISHED)->save();
