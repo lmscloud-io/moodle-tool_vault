@@ -26,6 +26,9 @@ use tool_vault\output\check_display;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class restore_checkreport extends base {
+    /** @var array parameters that the page needs to display */
+    protected const PAGE_PARAMS = ['id' => PARAM_INT];
+
     /**
      * Display name of the section (for the breadcrumb)
      *

@@ -26,7 +26,7 @@ require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 $section = \tool_vault\local\uiactions\base::get_handler();
-admin_externalpage_setup('tool_vault_index', '', null, $section->url(), ['nosearch' => true]);
+admin_externalpage_setup('tool_vault_index', '', null, $section->page_url(), ['nosearch' => true]);
 if (moodle_needs_upgrading()) {
     redirect(new moodle_url('/admin/index.php'));
 }
