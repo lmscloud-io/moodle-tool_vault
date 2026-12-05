@@ -57,7 +57,12 @@ class curl extends \curl {
      * @return mixed
      */
     public function put_file_part(string $url, string $file, int $offset, int $size, array $options = []) {
-        $fp = fopen($file, 'r');
+        error_clear_last();
+        $fp = @fopen($file, 'r');
+        if ($fp === false) {
+            $error = error_get_last()['message'] ?? null;
+            throw new \moodle_exception('error_cannotreadfile', 'tool_vault', '', basename($file), $error);
+        }
         fseek($fp, $offset);
         $options['CURLOPT_PUT'] = 1;
         $options['CURLOPT_INFILESIZE'] = $size;

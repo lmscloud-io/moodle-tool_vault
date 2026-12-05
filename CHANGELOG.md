@@ -20,6 +20,8 @@ All notable changes to the tool_vault plugin will be documented in this file.
   daily backup limit no longer leaves a failed backup in the history.
 - Links that return to the current page, such as "Purge all caches", no longer lead to an error
   on the backup, restore and pre-check details pages.
+- When a backup archive can not be written, for example because the disk quota is exceeded, the backup
+  fails with this reason instead of an unrelated PHP error.
 - Security findings from the MDL Shield review:
   - SSL certificates are now verified in requests to the Vault API and cloud storage.
   - Plugin names, Moodle versions and backup keys, storage names, logs, error messages and table names
