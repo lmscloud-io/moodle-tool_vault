@@ -24,6 +24,7 @@ use tool_vault\local\checks\diskspace;
 use tool_vault\local\checks\environ;
 use tool_vault\local\helpers\files_backup;
 use tool_vault\local\helpers\plugindata;
+use tool_vault\local\helpers\running_tasks;
 use tool_vault\local\helpers\siteinfo;
 use tool_vault\local\helpers\tempfiles;
 use tool_vault\local\models\backup_model;
@@ -270,6 +271,7 @@ class site_backup extends operation_base {
             throw new \moodle_exception('error_backupinprogressnotfound', 'tool_vault');
         }
 
+        running_tasks::wait($this, false);
         $this->prepare();
         $this->export_db();
         $this->export_dataroot();

@@ -24,6 +24,9 @@ All notable changes to the tool_vault plugin will be documented in this file.
   on the backup, restore and pre-check details pages.
 - When a backup archive can not be written, for example because the disk quota is exceeded, the backup
   fails with this reason instead of an unrelated PHP error.
+- On Moodle 3.10 and later, backups and restores wait up to 15 minutes for the tasks that were already
+  running in other cron processes to finish, so that these tasks do not change the data during the
+  backup or restore. A restore does not start if they are still running.
 - Security findings from the MDL Shield review:
   - SSL certificates are now verified in requests to the Vault API and cloud storage.
   - Plugin names, Moodle versions and backup keys, storage names, logs, error messages and table names
