@@ -19,7 +19,10 @@
 
     Example context (json):
     {
-        "description": "My backup description"
+        "description": "My backup description",
+        "cansettags": true,
+        "existingtags": ["prod", "weekly"],
+        "notifybackups": true
     }
 
 }}
@@ -47,11 +50,25 @@
     <input type="text" name="description" value="{{description}}"
            id="description_startbackup" style="width: 100%" maxlength="255">
 </p>
+{{#cansettags}}
+<p><label for="tags_startbackup">{{#str}} tags, tool_vault {{/str}}:</label><br>
+    <select name="tags" id="tags_startbackup" multiple>
+        {{#existingtags}}
+            <option value="{{.}}">{{.}}</option>
+        {{/existingtags}}
+    </select>
+</p>
+{{/cansettags}}
 <p><label for="expiredays_startbackup">{{#str}} startbackup_expiredays_prefix, tool_vault {{/str}}</label>
 <input type="text" name="expiredays" id="expiredays_startbackup"
     value="{{#expiredays}}{{.}}{{/expiredays}}" {{^canchangeexpiration}}disabled{{/canchangeexpiration}} style="width: 50px;">
 {{#str}} startbackup_expiredays_suffix, tool_vault {{/str}}
 </p>
+{{#notifybackups}}
+<p><input type="checkbox" name="notify" id="notify_startbackup" value="1" checked>
+    <label for="notify_startbackup">{{#str}} startbackup_notify, tool_vault {{/str}}</label>
+</p>
+{{/notifybackups}}
 {{#limit}}
 <p>{{#str}} startbackup_limit_desc, tool_vault, {{limit}} {{/str}}</p>
 {{/limit}}

@@ -33,6 +33,7 @@ import Notification from 'core/notification';
 import {get_string as getString, get_strings as getStrings} from 'core/str';
 import Pending from 'core/pending';
 import Fragment from 'core/fragment';
+import Autocomplete from 'core/form-autocomplete';
 
 const SELECTORS = {
     START_BACKUP: 'form[data-action="startbackup"]',
@@ -49,6 +50,24 @@ const submitForm = (backupForm, modal) => {
         if (el1 && el2) {
             el2.value = el1.value;
         }
+    }
+    // Selected tags (multiple select element, enhanced with the autocomplete).
+    const tagsEl = popupBody.querySelector('select[name="tags"]');
+    if (tagsEl) {
+        backupForm.querySelectorAll('input[name="tags[]"]').forEach(el => el.remove());
+        Array.from(tagsEl.options).filter(option => option.selected).forEach(option => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'tags[]';
+            input.value = option.value;
+            backupForm.appendChild(input);
+        });
+    }
+    // Checkbox "Email the account owner", the form only has it when the notification is sent.
+    const notifyEl = popupBody.querySelector('input[name="notify"]'),
+        nomailEl = backupForm.querySelector('input[name="nomail"]');
+    if (notifyEl && nomailEl) {
+        nomailEl.value = notifyEl.checked ? '0' : '1';
     }
     backupForm.setAttribute('action', backupForm.getAttribute('data-url'));
     backupForm.submit();
@@ -121,6 +140,14 @@ export const initStartBackup = () => {
         });
         modal.show();
 
+        if (modal.getBody()[0].querySelector('select[name="tags"]')) {
+            const [placeholder, noSelectionString] = await getStrings([
+                {key: 'search', component: 'moodle'},
+                {key: 'noselection', component: 'form'},
+            ]);
+            await Autocomplete.enhance('#tags_startbackup', true, false, placeholder, false, true, noSelectionString);
+        }
+
         modal.getRoot().on(ModalEvents.save, () => submitForm(backupForm, modal));
         modal.getRoot().on(ModalEvents.cancel, () => modal.hide());
         pendingPromise.resolve();
@@ -165,7 +192,8 @@ export const initStartRestore = (backupkey) => {
             type: ModalFactory.types.SAVE_CANCEL,
             title: getString('startrestore', 'tool_vault'),
             body: Templates.render('tool_vault/start_restore_popup',
-                {dryrun: 0, encrypted: parseInt(restoreForm.getAttribute('data-encrypted'))}),
+                {dryrun: 0, encrypted: parseInt(restoreForm.getAttribute('data-encrypted')),
+                    notify: restoreForm.getAttribute('data-notify') === '1'}),
             buttons: {save: getString('startrestore', 'tool_vault')},
             removeOnClose: true
         })

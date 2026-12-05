@@ -20,7 +20,8 @@
     Example context (json):
     {
         "dryrun": false,
-        "encrypted": true
+        "encrypted": true,
+        "notify": true
     }
 
 }}
@@ -42,4 +43,9 @@
     <p><label for="passphrase_startrestore_{{dryrun}}_{{backupkey}}">{{#str}} passphrase, tool_vault {{/str}}:</label>
         <input type="text" name="passphrase" id="passphrase_startrestore_{{dryrun}}_{{backupkey}}"></p>
 {{/encrypted}}
+{{#notify}}
+    <p><input type="checkbox" name="notify" id="notify_startrestore" value="1" checked>
+        <label for="notify_startrestore">{{#str}} startrestore_notify, tool_vault {{/str}}</label>
+    </p>
+{{/notify}}
 </form>

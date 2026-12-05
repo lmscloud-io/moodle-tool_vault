@@ -39,6 +39,9 @@ class start_backup_popup implements \templatable {
      *      - canchangeexpiration (bool) - can user change backup expiration or should it be locked
      *      - buckets (array: id,label,isdefault,encryption,type) - available storage options
      *      - limit (int) - maximum size of backup allowed, in bytes, archived
+     *      - cansettags (bool) - can user set tags for the backup
+     *      - existingtags (array of strings) - tags used in the previous backups, suggestions only
+     *      - notifybackups (bool) - account owner will be emailed when backup finishes
      */
     public function __construct(array $precheckresults) {
         $this->precheckresults = $precheckresults;
@@ -92,7 +95,44 @@ class start_backup_popup implements \templatable {
         $data['showupgrademessage'] = empty($result['canchangeexpiration']) || $limit > 0;
         $data['vaulturl'] = api::get_frontend_url();
 
+        $data['cansettags'] = $this->get_can_set_tags();
+        $data['existingtags'] = $this->get_existing_tags();
+        $data['notifybackups'] = $this->get_notify_backups();
+
         return $data;
+    }
+
+    /**
+     * Can user set tags for the backup
+     *
+     * @return bool
+     */
+    public function get_can_set_tags(): bool {
+        return !empty($this->precheckresults['cansettags']);
+    }
+
+    /**
+     * Tags used in the previous backups (suggestions only, user can add new tags)
+     *
+     * @return string[]
+     */
+    public function get_existing_tags(): array {
+        $tags = $this->precheckresults['existingtags'] ?? [];
+        if (!is_array($tags)) {
+            return [];
+        }
+        return array_values(array_filter($tags, function ($tag) {
+            return is_string($tag) && strlen($tag);
+        }));
+    }
+
+    /**
+     * Will the account owner be emailed when the backup finishes
+     *
+     * @return bool
+     */
+    public function get_notify_backups(): bool {
+        return !empty($this->precheckresults['notifybackups']);
     }
 
     /**

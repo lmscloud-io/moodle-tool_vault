@@ -86,7 +86,7 @@ class site_restore extends operation_base {
     /**
      * Schedule restore
      *
-     * @param array $params ['backupkey' => ?, 'passphrase' => ?, 'resume' => ?]
+     * @param array $params ['backupkey' => ?, 'passphrase' => ?, 'resume' => ?, 'nomail' => ?]
      * @return static
      */
     public static function schedule(array $params = []): operation_base {
@@ -121,6 +121,7 @@ class site_restore extends operation_base {
                     'username' => $USER->username ?? '',
                     'fullname' => $USER ? fullname($USER) : '',
                     'email' => $USER->email ?? '',
+                    'nomail' => !empty($params['nomail']),
                 ]);
         } else {
             // Resuming restore.
@@ -138,6 +139,19 @@ class site_restore extends operation_base {
     }
 
     /**
+     * Parameters to send to the API when requesting a new restore key or resuming the restore
+     *
+     * @return array
+     */
+    public function get_restore_key_params(): array {
+        $params = ['backupkey' => $this->model->backupkey];
+        if (!$this->is_resumed() && !empty($this->model->get_details()['nomail'])) {
+            $params['nomail'] = true;
+        }
+        return $params;
+    }
+
+    /**
      * Start scheduled restore
      *
      * @param int $pid
@@ -149,7 +163,7 @@ class site_restore extends operation_base {
         if (!api::are_restores_allowed()) {
             throw new \moodle_exception('error_restoresnotallowed', 'tool_vault');
         }
-        $params = ['backupkey' => $this->model->backupkey];
+        $params = $this->get_restore_key_params();
         if (!$this->is_resumed()) {
             $restorekey = api::request_new_restore_key($params);
             $this->model->set_details(['restorekey' => $restorekey]);

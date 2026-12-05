@@ -3,6 +3,11 @@
 All notable changes to the tool_vault plugin will be documented in this file.
 
 ## [Unreleased]
+### Added
+- Backups can be tagged (if supported by your API key). Tags are shown in the list of remote backups,
+  and the CLI can show them and list only the backups with a given tag.
+- The account owner can now be emailed when a backup or restore finishes,
+  with an option to turn it off when starting the backup or restore.
 ### Fixed
 - Security findings from the MDL Shield review:
   - SSL certificates are now verified in requests to the Vault API and cloud storage.

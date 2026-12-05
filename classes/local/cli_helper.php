@@ -166,10 +166,20 @@ class cli_helper {
                     'description' => 'Passphrase to use for encryption',
                     'hasvalue' => 'PHRASE',
                 ],
+                'nomail' => [
+                    'description' => ($this->script === self::SCRIPT_RESTORE) ?
+                        'Do not email the account owner when the restore finishes (ignored with --dryrun and --resume)' :
+                        'Do not email the account owner when the backup finishes',
+                    'hasvalue' => false,
+                ],
             ];
         }
         if ($this->script === self::SCRIPT_BACKUP) {
             $options += [
+                'tags' => [
+                    'description' => 'Comma-separated list of tags for the backup (if supported by your API key)',
+                    'hasvalue' => 'TAGS',
+                ],
                 'storage' => [
                     'description' => 'Storage for the backup (if supported in your subscription)',
                     'hasvalue' => 'NAME',
@@ -184,6 +194,18 @@ class cli_helper {
                             $this->cli_error('Parameter expiredays must be a number');
                         }
                     },
+                ],
+            ];
+        }
+        if ($this->script === self::SCRIPT_LIST) {
+            $options += [
+                'showtags' => [
+                    'description' => 'Show backup tags',
+                    'hasvalue' => false,
+                ],
+                'tag' => [
+                    'description' => 'Only list backups with this tag',
+                    'hasvalue' => 'TAG',
                 ],
             ];
         }

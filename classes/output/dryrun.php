@@ -96,6 +96,7 @@ class dryrun implements \templatable {
             $rv['restoreallowed'] = api::are_restores_allowed() && !api::is_cli_only();
             $rv['dryrunurl'] = restore_dryrun::url(['backupkey' => $model->backupkey])->out(false);
             $rv['restoreurl'] = restore_restore::url(['backupkey' => $model->backupkey])->out(false);
+            $rv['notifyrestores'] = api::get_notify_restores();
             $rv['startdryrunlabel'] = get_string('repeatprecheck', 'tool_vault');
             $rv['encrypted'] = (int)$this->remotebackup->get_encrypted();
         }

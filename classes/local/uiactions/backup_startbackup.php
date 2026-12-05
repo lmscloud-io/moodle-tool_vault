@@ -41,6 +41,8 @@ class backup_startbackup extends base {
             'description' => optional_param('description', null, PARAM_NOTAGS),
             'bucket' => optional_param('bucket', '', PARAM_TEXT),
             'expiredays' => optional_param('expiredays', 0, PARAM_INT),
+            'tags' => optional_param_array('tags', [], PARAM_NOTAGS),
+            'nomail' => optional_param('nomail', 0, PARAM_BOOL),
         ]);
         redirect(ui::progressurl(['accesskey' => $backup->get_model()->accesskey]));
     }

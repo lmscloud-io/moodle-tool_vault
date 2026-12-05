@@ -130,6 +130,7 @@ class backup_details implements \templatable {
             $rv['totalsize'] = $this->remotebackup->get_total_size();
             $rv['totalsizestr'] = display_size($this->remotebackup->get_total_size());
             $rv['samesite'] = $this->remotebackup->is_same_site();
+            $rv['tags'] = implode(', ', $this->remotebackup->get_tags());
             if (api::is_cli_only()) {
                 $error = get_string('error_usecli', 'tool_vault');
             } else if (!api::are_restores_allowed()) {
@@ -149,6 +150,7 @@ class backup_details implements \templatable {
             $rv['showactions'] = true;
             $rv['dryrunurl'] = restore_dryrun::url(['backupkey' => $backupkey])->out(false);
             $rv['restoreurl'] = restore_restore::url(['backupkey' => $backupkey])->out(false);
+            $rv['notifyrestores'] = api::get_notify_restores();
         } else if ($this->fulldetails && !$this->isprogresspage && $this->backup->status === constants::STATUS_FINISHED) {
             $error = get_string('error_backupnotavailable', 'tool_vault', s($backupkey));
             // TODO explanation why:

@@ -85,6 +85,8 @@ class site_backup extends operation_base {
             'description' => substr($params['description'] ?? '', 0, constants::DESCRIPTION_MAX_LENGTH),
             'bucket' => $params['bucket'] ?? '',
             'expiredays' => $params['expiredays'] ?? '',
+            'tags' => self::clean_tags($params['tags'] ?? []),
+            'nomail' => !empty($params['nomail']),
             'encryptionkey' => $encryptionkey,
             'encrypted' => (bool)strlen($encryptionkey),
             'fullname' => $USER ? fullname($USER) : '',
@@ -92,6 +94,19 @@ class site_backup extends operation_base {
         ])->save();
         $model->add_log("Backup scheduled");
         return new static($model);
+    }
+
+    /**
+     * Trims tags, removes empty and duplicate ones
+     *
+     * @param array $tags
+     * @return string[]
+     */
+    public static function clean_tags(array $tags): array {
+        $tags = array_map(function ($tag) {
+            return trim(clean_param((string)$tag, PARAM_NOTAGS));
+        }, $tags);
+        return array_values(array_unique(array_filter($tags, 'strlen')));
     }
 
     /**
@@ -121,6 +136,28 @@ class site_backup extends operation_base {
     }
 
     /**
+     * Parameters to send to the API when requesting a new backup key
+     *
+     * @return array
+     */
+    public function get_backup_key_params(): array {
+        $details = $this->model->get_details();
+        $params = [
+            'description' => $details['description'] ?? '',
+            'encrypted' => !empty($details['encrypted']),
+            'bucket' => $details['bucket'] ?? '',
+            'expiredays' => (int)($details['expiredays'] ?? 0),
+        ];
+        if (!empty($details['tags'])) {
+            $params['tags'] = $details['tags'];
+        }
+        if (!empty($details['nomail'])) {
+            $params['nomail'] = true;
+        }
+        return $params;
+    }
+
+    /**
      * Start backup
      *
      * @param int $pid
@@ -132,12 +169,7 @@ class site_backup extends operation_base {
         $this->model->set_pid_for_logging($pid);
         $model = $this->model;
 
-        $params = [
-            'description' => $model->get_details()['description'] ?? '',
-            'encrypted' => !empty($model->get_details()['encrypted']),
-            'bucket' => $model->get_details()['bucket'] ?? '',
-            'expiredays' => (int)($model->get_details()['expiredays'] ?? 0),
-        ];
+        $params = $this->get_backup_key_params();
         $backupkey = api::request_new_backup_key($params);
         $model
             ->set_backupkey($backupkey)

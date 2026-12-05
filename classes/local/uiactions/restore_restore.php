@@ -41,7 +41,11 @@ class restore_restore extends base {
         } catch (api_exception $e) {
             redirect(restore::url(), $e->getMessage(), 0, \core\output\notification::NOTIFY_ERROR);
         }
-        $restore = \tool_vault\site_restore::schedule(['backupkey' => $backupkey, 'passphrase' => $passphrase]);
+        $restore = \tool_vault\site_restore::schedule([
+            'backupkey' => $backupkey,
+            'passphrase' => $passphrase,
+            'nomail' => optional_param('nomail', 0, PARAM_BOOL),
+        ]);
         redirect(ui::progressurl(['accesskey' => $restore->get_model()->accesskey]));
     }
 

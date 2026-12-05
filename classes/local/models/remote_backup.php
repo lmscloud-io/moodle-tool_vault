@@ -111,4 +111,35 @@ class remote_backup {
     public function get_total_size(): int {
         return $this->info['totalsize'] ?? 0;
     }
+
+    /**
+     * Backup tags
+     *
+     * @return string[]
+     */
+    public function get_tags(): array {
+        $tags = $this->info['tags'] ?? [];
+        if (!is_array($tags)) {
+            return [];
+        }
+        return array_values(array_filter($tags, function ($tag) {
+            return is_string($tag) && strlen($tag);
+        }));
+    }
+
+    /**
+     * Does the backup have this tag (case-insensitive)
+     *
+     * @param string $tag
+     * @return bool
+     */
+    public function has_tag(string $tag): bool {
+        $tag = \core_text::strtolower(trim($tag));
+        foreach ($this->get_tags() as $t) {
+            if (\core_text::strtolower(trim($t)) === $tag) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

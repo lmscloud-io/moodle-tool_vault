@@ -41,6 +41,7 @@
         <input type="hidden" name="description" value="">
         <input type="hidden" name="bucket" value="">
         <input type="hidden" name="expiredays" value="">
+        <input type="hidden" name="nomail" value="0">
         <input type="submit" value="{{#str}}startbackup, tool_vault{{/str}}" class="btn btn-primary" {{^canstartbackup}}disabled{{/canstartbackup}}>
     </form>
     {{#whybackupdisabled}}
