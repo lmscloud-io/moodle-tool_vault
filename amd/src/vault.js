@@ -65,9 +65,9 @@ const submitForm = (backupForm, modal) => {
     }
     // Checkbox "Email the account owner", the form only has it when the notification is sent.
     const notifyEl = popupBody.querySelector('input[name="notify"]'),
-        nomailEl = backupForm.querySelector('input[name="nomail"]');
-    if (notifyEl && nomailEl) {
-        nomailEl.value = notifyEl.checked ? '0' : '1';
+        noemailEl = backupForm.querySelector('input[name="noemail"]');
+    if (notifyEl && noemailEl) {
+        noemailEl.value = notifyEl.checked ? '0' : '1';
     }
     backupForm.setAttribute('action', backupForm.getAttribute('data-url'));
     backupForm.submit();

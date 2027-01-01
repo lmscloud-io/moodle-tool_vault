@@ -167,7 +167,7 @@ class cli_helper {
                     'description' => 'Passphrase to use for encryption',
                     'hasvalue' => 'PHRASE',
                 ],
-                'nomail' => [
+                'noemail' => [
                     'description' => ($this->script === self::SCRIPT_RESTORE) ?
                         'Do not email the account owner when the restore finishes (ignored with --dryrun and --resume)' :
                         'Do not email the account owner when the backup finishes',

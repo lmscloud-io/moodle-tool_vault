@@ -44,7 +44,7 @@ class restore_restore extends base {
         $restore = \tool_vault\site_restore::schedule([
             'backupkey' => $backupkey,
             'passphrase' => $passphrase,
-            'nomail' => optional_param('nomail', 0, PARAM_BOOL),
+            'noemail' => optional_param('noemail', 0, PARAM_BOOL),
         ]);
         redirect(ui::progressurl(['accesskey' => $restore->get_model()->accesskey]));
     }

@@ -82,24 +82,24 @@ final class cli_helper_test extends \advanced_testcase {
     /**
      * Options for tags and email notifications
      */
-    public function test_tags_and_nomail_options(): void {
+    public function test_tags_and_noemail_options(): void {
         $this->resetAfterTest();
-        $clihelper = $this->construct_helper(cli_helper::SCRIPT_BACKUP, ['--tags=prod, weekly', '--nomail']);
+        $clihelper = $this->construct_helper(cli_helper::SCRIPT_BACKUP, ['--tags=prod, weekly', '--noemail']);
         $this->assertSame('prod, weekly', $clihelper->get_cli_option('tags'));
-        $this->assertTrue((bool)$clihelper->get_cli_option('nomail'));
+        $this->assertTrue((bool)$clihelper->get_cli_option('noemail'));
 
         $clihelper = $this->construct_helper(cli_helper::SCRIPT_BACKUP, []);
         $this->assertEmpty($clihelper->get_cli_option('tags'));
-        $this->assertEmpty($clihelper->get_cli_option('nomail'));
+        $this->assertEmpty($clihelper->get_cli_option('noemail'));
 
-        $clihelper = $this->construct_helper(cli_helper::SCRIPT_RESTORE, ['--backupkey=abcdef', '--nomail']);
-        $this->assertTrue((bool)$clihelper->get_cli_option('nomail'));
+        $clihelper = $this->construct_helper(cli_helper::SCRIPT_RESTORE, ['--backupkey=abcdef', '--noemail']);
+        $this->assertTrue((bool)$clihelper->get_cli_option('noemail'));
         $this->assertArrayNotHasKey('tags', $clihelper->options_definitions());
 
         $clihelper = $this->construct_helper(cli_helper::SCRIPT_LIST, ['--showtags', '--tag=prod']);
         $this->assertTrue((bool)$clihelper->get_cli_option('showtags'));
         $this->assertSame('prod', $clihelper->get_cli_option('tag'));
-        $this->assertArrayNotHasKey('nomail', $clihelper->options_definitions());
+        $this->assertArrayNotHasKey('noemail', $clihelper->options_definitions());
     }
 
     /**

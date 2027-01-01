@@ -255,15 +255,15 @@ final class site_restore_test extends \advanced_testcase {
     }
 
     /**
-     * The nomail flag is sent to the API for a new restore only
+     * The noemail flag is sent to the API for a new restore only
      */
-    public function test_restore_key_params_nomail(): void {
+    public function test_restore_key_params_noemail(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         set_config('allowrestore', 1, 'tool_vault');
 
-        $restore = site_restore::schedule(['backupkey' => 'abcdef', 'nomail' => true]);
-        $this->assertSame(['backupkey' => 'abcdef', 'nomail' => true], $restore->get_restore_key_params());
+        $restore = site_restore::schedule(['backupkey' => 'abcdef', 'noemail' => true]);
+        $this->assertSame(['backupkey' => 'abcdef', 'noemail' => true], $restore->get_restore_key_params());
         $restore->get_model()->set_status(constants::STATUS_FAILED)->save();
 
         $restore = site_restore::schedule(['backupkey' => 'abcdef']);
@@ -271,7 +271,7 @@ final class site_restore_test extends \advanced_testcase {
 
         // When the restore is resumed the API already knows the flag.
         $model = new restore_model((object)['backupkey' => 'abcdef']);
-        $model->set_details(['nomail' => true, 'timeresumed' => time()])->save();
+        $model->set_details(['noemail' => true, 'timeresumed' => time()])->save();
         $this->assertSame(['backupkey' => 'abcdef'], (new site_restore($model))->get_restore_key_params());
     }
 }

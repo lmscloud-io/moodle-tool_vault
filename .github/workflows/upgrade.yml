@@ -141,7 +141,7 @@ jobs:
           WEBROOT="${{ steps.source_detect.outputs.webroot }}"
           APIKEY="${{ inputs.apikey || secrets.TESTAPIKEYLIGHT }}"
           set -o pipefail
-          OUTPUT=$(php ${WEBROOT}admin/tool/vault/cli/site_backup.php --expiredays=2 --apikey="$APIKEY" 2>&1 | tee /dev/stderr)
+          OUTPUT=$(php ${WEBROOT}admin/tool/vault/cli/site_backup.php --expiredays=2 --noemail --apikey="$APIKEY" 2>&1 | tee /dev/stderr)
           BACKUP_KEY=$(echo "$OUTPUT" | grep -oP 'Backup key: \K\S+')
           if [[ -z "$BACKUP_KEY" ]]; then
             echo "::error::Failed to capture backup key from output"
@@ -229,6 +229,7 @@ jobs:
           php ${WEBROOT}admin/tool/vault/cli/site_restore.php \
             --backupkey=${{ steps.backup.outputs.backup_key }} \
             --apikey="$APIKEY" \
+            --noemail \
             --allow-restore 2>&1 | tee ${{ github.workspace }}/restore_output.txt
 
       - name: Validate restore output

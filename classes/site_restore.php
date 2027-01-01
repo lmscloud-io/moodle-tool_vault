@@ -87,7 +87,7 @@ class site_restore extends operation_base {
     /**
      * Schedule restore
      *
-     * @param array $params ['backupkey' => ?, 'passphrase' => ?, 'resume' => ?, 'nomail' => ?]
+     * @param array $params ['backupkey' => ?, 'passphrase' => ?, 'resume' => ?, 'noemail' => ?]
      * @return static
      */
     public static function schedule(array $params = []): operation_base {
@@ -122,7 +122,7 @@ class site_restore extends operation_base {
                     'username' => $USER->username ?? '',
                     'fullname' => $USER ? fullname($USER) : '',
                     'email' => $USER->email ?? '',
-                    'nomail' => !empty($params['nomail']),
+                    'noemail' => !empty($params['noemail']),
                 ]);
         } else {
             // Resuming restore.
@@ -146,8 +146,8 @@ class site_restore extends operation_base {
      */
     public function get_restore_key_params(): array {
         $params = ['backupkey' => $this->model->backupkey];
-        if (!$this->is_resumed() && !empty($this->model->get_details()['nomail'])) {
-            $params['nomail'] = true;
+        if (!$this->is_resumed() && !empty($this->model->get_details()['noemail'])) {
+            $params['noemail'] = true;
         }
         return $params;
     }
