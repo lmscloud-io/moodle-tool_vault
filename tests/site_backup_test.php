@@ -367,20 +367,20 @@ final class site_backup_test extends \advanced_testcase {
     }
 
     /**
-     * Tags and the nomail flag are stored when scheduling and sent to the API when starting
+     * Tags and the noemail flag are stored when scheduling and sent to the API when starting
      */
-    public function test_backup_key_params_with_tags_and_nomail(): void {
+    public function test_backup_key_params_with_tags_and_noemail(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $backup = site_backup::schedule([
             'description' => 'Test',
             'tags' => [' prod ', '', 'weekly', 'prod', '<b>x</b>'],
-            'nomail' => true,
+            'noemail' => true,
         ]);
         $this->assertSame(['prod', 'weekly', 'x'], $backup->get_model()->get_details()['tags']);
         $params = $backup->get_backup_key_params();
         $this->assertSame(['prod', 'weekly', 'x'], $params['tags']);
-        $this->assertTrue($params['nomail']);
+        $this->assertTrue($params['noemail']);
 
         api::set_api_key('phpunit');
         \curl::mock_response(json_encode(['backupkey' => 'abcdef']));
@@ -389,15 +389,15 @@ final class site_backup_test extends \advanced_testcase {
     }
 
     /**
-     * Without tags and the nomail flag the API receives the same parameters as before
+     * Without tags and the noemail flag the API receives the same parameters as before
      */
-    public function test_backup_key_params_without_tags_and_nomail(): void {
+    public function test_backup_key_params_without_tags_and_noemail(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        $backup = site_backup::schedule(['description' => 'Test', 'tags' => [' ', ''], 'nomail' => false]);
+        $backup = site_backup::schedule(['description' => 'Test', 'tags' => [' ', ''], 'noemail' => false]);
         $params = $backup->get_backup_key_params();
         $this->assertArrayNotHasKey('tags', $params);
-        $this->assertArrayNotHasKey('nomail', $params);
+        $this->assertArrayNotHasKey('noemail', $params);
         $this->assertSame(['description', 'encrypted', 'bucket', 'expiredays'], array_keys($params));
     }
 }

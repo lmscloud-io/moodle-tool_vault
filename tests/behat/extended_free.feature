@@ -18,6 +18,7 @@ Feature: Performing full site backup and restore with a free account in Vault
     And I set vault backup storage field to "<storage>"
     And the "Automatically expire backup after" "field" should be disabled
     And the field "Automatically expire backup after" matches value "7"
+    And I opt out of the vault notification email in the "Start backup" dialogue
     And I click on "Start backup" "button" in the "Start backup" "dialogue"
     And I wait "2" seconds
     And I should see "[info] Backup scheduled"
@@ -42,6 +43,7 @@ Feature: Performing full site backup and restore with a free account in Vault
     And I navigate to "Server > Vault - Site backup and migration" in site administration
     And I click on "Site restore" "link" in the "region-main" "region"
     And I choose "Restore this backup" in the actions menu of my vault backup
+    And I opt out of the vault notification email in the "Restore this backup" dialogue
     And I click on "Restore this backup" "button" in the "Restore this backup" "dialogue"
     And I should see "[info] Restore scheduled"
     And I wait "2" seconds

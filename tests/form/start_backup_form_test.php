@@ -53,15 +53,15 @@ final class start_backup_form_test extends \advanced_testcase {
     }
 
     /**
-     * Existing tags are suggestions, new tags can be added; unticking the checkbox sets nomail
+     * Existing tags are suggestions, new tags can be added; unticking the checkbox sets noemail
      */
-    public function test_tags_and_nomail(): void {
+    public function test_tags_and_noemail(): void {
         $details = $this->submit_form(
             ['cansettags' => true, 'existingtags' => ['prod', 'weekly'], 'notifybackups' => true],
             ['description' => 'Test', 'tags' => ['prod', 'newtag'], 'notify' => 0]
         );
         $this->assertSame(['prod', 'newtag'], $details['tags']);
-        $this->assertTrue($details['nomail']);
+        $this->assertTrue($details['noemail']);
     }
 
     /**
@@ -73,7 +73,7 @@ final class start_backup_form_test extends \advanced_testcase {
             ['description' => 'Test', 'notify' => 1]
         );
         $this->assertSame([], $details['tags']);
-        $this->assertFalse($details['nomail']);
+        $this->assertFalse($details['noemail']);
     }
 
     /**
@@ -85,6 +85,6 @@ final class start_backup_form_test extends \advanced_testcase {
             ['description' => 'Test', 'tags' => ['prod'], 'notify' => 0]
         );
         $this->assertSame([], $details['tags']);
-        $this->assertFalse($details['nomail']);
+        $this->assertFalse($details['noemail']);
     }
 }

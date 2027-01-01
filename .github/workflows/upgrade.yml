@@ -224,7 +224,7 @@ jobs:
           if [[ -n "${{ inputs.backup_description }}" ]]; then
             DESC_ARGS=("--description=${{ inputs.backup_description }}")
           fi
-          OUTPUT=$(php ${WEBROOT}admin/tool/vault/cli/site_backup.php --expiredays=2 --apikey="$APIKEY" "${DESC_ARGS[@]}" 2>&1 | tee /dev/stderr)
+          OUTPUT=$(php ${WEBROOT}admin/tool/vault/cli/site_backup.php --expiredays=2 --noemail --apikey="$APIKEY" "${DESC_ARGS[@]}" 2>&1 | tee /dev/stderr)
           BACKUP_KEY=$(echo "$OUTPUT" | grep -oP 'Backup key: \K\S+')
           if [[ -z "$BACKUP_KEY" ]]; then
             echo "::error::Failed to capture backup key from output"
@@ -333,6 +333,7 @@ jobs:
           php ${WEBROOT}admin/tool/vault/cli/site_restore.php \
             --backupkey=${{ steps.backup.outputs.backup_key }} \
             --apikey="$APIKEY" \
+            --noemail \
             --allow-restore 2>&1 | tee ${{ github.workspace }}/restore_output.txt
 
       - name: Validate restore output

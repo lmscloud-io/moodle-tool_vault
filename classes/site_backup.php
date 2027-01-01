@@ -82,7 +82,7 @@ class site_backup extends operation_base {
             'bucket' => $params['bucket'] ?? '',
             'expiredays' => $params['expiredays'] ?? '',
             'tags' => self::clean_tags($params['tags'] ?? []),
-            'nomail' => !empty($params['nomail']),
+            'noemail' => !empty($params['noemail']),
             'encryptionkey' => $encryptionkey,
             'encrypted' => (bool)strlen($encryptionkey),
             'fullname' => $USER ? fullname($USER) : '',
@@ -145,8 +145,8 @@ class site_backup extends operation_base {
         if (!empty($details['tags'])) {
             $params['tags'] = $details['tags'];
         }
-        if (!empty($details['nomail'])) {
-            $params['nomail'] = true;
+        if (!empty($details['noemail'])) {
+            $params['noemail'] = true;
         }
         return $params;
     }

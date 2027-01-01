@@ -73,7 +73,7 @@ if ($precheckonly) {
         'bucket' => $clihelper->get_cli_option('storage'),
         'expiredays' => clean_param($clihelper->get_cli_option('expiredays'), PARAM_INT),
         'tags' => explode(',', (string)$clihelper->get_cli_option('tags')),
-        'nomail' => (bool)$clihelper->get_cli_option('nomail'),
+        'noemail' => (bool)$clihelper->get_cli_option('noemail'),
     ]);
 }
 

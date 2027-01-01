@@ -88,7 +88,7 @@ class start_backup_form extends dynamic_form {
             'bucket' => $data->bucket ?? '',
             'expiredays' => $data->expiredays ?? 0,
             'tags' => $data->tags ?? [],
-            'nomail' => isset($data->notify) && empty($data->notify),
+            'noemail' => isset($data->notify) && empty($data->notify),
         ]);
         $url = \tool_vault\local\helpers\ui::progressurl(['accesskey' => $backup->get_model()->accesskey]);
         return $url->out(false);

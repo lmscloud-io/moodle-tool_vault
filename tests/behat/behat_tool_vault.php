@@ -60,6 +60,8 @@ class behat_tool_vault extends behat_base {
         }
         if ($key) {
             \tool_vault\api::set_api_key($key);
+            // Validation stores the account settings that the restore form depends on.
+            \tool_vault\api::validate_api_key($key);
         } else {
             throw new \Moodle\BehatExtension\Exception\SkippedException();
         }
@@ -141,6 +143,23 @@ class behat_tool_vault extends behat_base {
             "dialogue",
             $storage,
         ]);
+    }
+
+    /**
+     * Untick the checkbox "Email the account owner" in the dialogue if it is displayed
+     *
+     * The checkbox is only displayed when the notifications are enabled for the account that owns the API key.
+     *
+     * @When I opt out of the vault notification email in the :dialogue dialogue
+     * @param string $dialogue title of the dialogue
+     */
+    public function i_opt_out_of_the_vault_notification_email_in_the_dialogue($dialogue) {
+        $this->wait_for_pending_js();
+        $container = $this->get_node_in_container('css_element', '.modal-body', 'dialogue', $dialogue);
+        $checkbox = $container->find('css', 'input[type="checkbox"][name="notify"]');
+        if ($checkbox && $checkbox->isChecked()) {
+            $checkbox->uncheck();
+        }
     }
 
     /**

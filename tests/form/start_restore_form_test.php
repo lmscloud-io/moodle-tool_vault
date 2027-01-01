@@ -56,23 +56,23 @@ final class start_restore_form_test extends \advanced_testcase {
     }
 
     /**
-     * Unticking the checkbox sets nomail
+     * Unticking the checkbox sets noemail
      */
-    public function test_nomail(): void {
-        $this->assertTrue($this->submit_form(true, ['notify' => 0])['nomail']);
+    public function test_noemail(): void {
+        $this->assertTrue($this->submit_form(true, ['notify' => 0])['noemail']);
     }
 
     /**
      * The checkbox is ticked by default
      */
     public function test_notify_ticked(): void {
-        $this->assertFalse($this->submit_form(true, ['notify' => 1])['nomail']);
+        $this->assertFalse($this->submit_form(true, ['notify' => 1])['noemail']);
     }
 
     /**
      * When restores are not emailed, the checkbox is not there
      */
     public function test_notify_not_available(): void {
-        $this->assertFalse($this->submit_form(false, ['notify' => 0])['nomail']);
+        $this->assertFalse($this->submit_form(false, ['notify' => 0])['noemail']);
     }
 }

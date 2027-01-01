@@ -79,7 +79,7 @@ class start_restore_form extends dynamic_form {
                 'backupkey' => $backupkey,
                 'passphrase' => $passphrase,
                 'resume' => $this->is_resume(),
-                'nomail' => isset($data->notify) && empty($data->notify),
+                'noemail' => isset($data->notify) && empty($data->notify),
             ];
             if ($this->is_resume()) {
                 $model = \tool_vault\local\models\restore_model::get_restore_to_resume();
