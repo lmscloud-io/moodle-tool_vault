@@ -1,10 +1,11 @@
 name: Upgrade testing
+run-name: Upgrade testing ${{ inputs.source_moodle }}-${{ inputs.target_moodle }}
 
 on:
   workflow_dispatch:
     inputs:
       source_moodle:
-        description: 'Source Moodle tag/branch (e.g., MOODLE_405_STABLE)'
+        description: 'Source Moodle version, branch or tag (e.g., 4.5, main, v4.5.1)'
         type: string
         required: true
       source_db:
@@ -24,7 +25,7 @@ on:
         required: false
         default: 'main'
       target_moodle:
-        description: 'Target Moodle tag/branch'
+        description: 'Target Moodle version, branch or tag (e.g., 4.5, main, v4.5.1)'
         type: string
         required: true
       target_db:
@@ -69,6 +70,28 @@ jobs:
         options: --health-cmd="mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 3
 
     steps:
+      - name: Resolve Moodle branches
+        id: moodle
+        env:
+          SOURCE_MOODLE: ${{ inputs.source_moodle }}
+          TARGET_MOODLE: ${{ inputs.target_moodle }}
+        run: |
+          # Convert a version to a branch: 3.9 to MOODLE_39_STABLE, 4.5 to MOODLE_405_STABLE. Keep anything else as is.
+          resolve_branch() {
+            if [[ "$1" =~ ^([0-9]+)\.([0-9]+)$ ]]; then
+              local major="${BASH_REMATCH[1]}"
+              local minor="${BASH_REMATCH[2]}"
+              if (( major >= 4 )); then
+                minor=$(printf '%02d' "$minor")
+              fi
+              echo "MOODLE_${major}${minor}_STABLE"
+            else
+              echo "$1"
+            fi
+          }
+          echo "source=$(resolve_branch "$SOURCE_MOODLE")" | tee -a $GITHUB_OUTPUT
+          echo "target=$(resolve_branch "$TARGET_MOODLE")" | tee -a $GITHUB_OUTPUT
+
       # ============================================================
       # Source phase: install Moodle, add plugin, run backup
       # ============================================================
@@ -81,8 +104,8 @@ jobs:
           ini-values: max_input_vars=5000
           coverage: none
 
-      - name: Clone source Moodle (${{ inputs.source_moodle }})
-        run: git clone --depth=1 --branch=${{ inputs.source_moodle }} https://github.com/moodle/moodle.git source_moodle
+      - name: Clone source Moodle (${{ steps.moodle.outputs.source }})
+        run: git clone --depth=1 --branch=${{ steps.moodle.outputs.source }} https://github.com/moodle/moodle.git source_moodle
 
       - name: Checkout tool_vault (source branch ${{ inputs.source_vault_branch }})
         uses: actions/checkout@v4
@@ -161,8 +184,8 @@ jobs:
           ini-values: max_input_vars=5000
           coverage: none
 
-      - name: Clone target Moodle (${{ inputs.target_moodle }})
-        run: git clone --depth=1 --branch=${{ inputs.target_moodle }} https://github.com/moodle/moodle.git target_moodle
+      - name: Clone target Moodle (${{ steps.moodle.outputs.target }})
+        run: git clone --depth=1 --branch=${{ steps.moodle.outputs.target }} https://github.com/moodle/moodle.git target_moodle
 
       - name: Checkout tool_vault (current branch)
         uses: actions/checkout@v4
