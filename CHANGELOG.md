@@ -2,7 +2,7 @@
 
 All notable changes to the tool_vault plugin will be documented in this file.
 
-## [Unreleased]
+## [4.5.4] - 2027-01-01
 ### Added
 - Backups can be tagged (if supported by your API key). Tags are shown in the list of remote backups,
   and the CLI can show them and list only the backups with a given tag.
